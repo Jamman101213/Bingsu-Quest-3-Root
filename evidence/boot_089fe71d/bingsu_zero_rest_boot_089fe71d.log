@@ -1,0 +1,333 @@
+BOOT 089fe71d-a9fa-4bfb-850a-eea2df4d4263 cred=0xffffff88a364ca80 pid=24693
+FIELD uid off=4 addr=0xffffff88a364ca84 current=2000
+ROUND bz_uid_1 target=0xffffff88a364ca84
+  [1] tag=bz_uid_11 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12586 uptime0=2431.76 freq0=691200
+      OUTCOME MISS uptime=2434.38 | T=2433804394 GATE none err=-11 | 
+  [2] tag=bz_uid_12 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12595 uptime0=2436.72 freq0=691200
+      OUTCOME MISS uptime=2439.12 | T=2439047783 GATE none err=-11 | 
+  [3] tag=bz_uid_13 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12604 uptime0=2442.37 freq0=691200
+      OUTCOME MISS uptime=2444.2 | T=2444124089 GATE none err=-11 | 
+  [4] tag=bz_uid_14 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12613 uptime0=2446.86 freq0=691200
+      OUTCOME MISS uptime=2448.92 | T=2448923505 GATE none err=-11 | 
+  [5] tag=bz_uid_15 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12622 uptime0=2451.5 freq0=691200
+      OUTCOME MISS uptime=2455.07 | T=2453624763 GATE none err=-11 | 
+  [6] tag=bz_uid_16 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12631 uptime0=2460.67 freq0=691200
+      OUTCOME MISS uptime=2463.68 | T=2462961051 GATE none err=-11 | 
+  [7] tag=bz_uid_17 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12640 uptime0=2466.95 freq0=691200
+      OUTCOME MISS uptime=2469.75 | T=2469310913 GATE none err=-11 | 
+  [8] tag=bz_uid_18 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12649 uptime0=2473.5 freq0=2054400
+      OUTCOME MISS uptime=2477.35 | T=2476323910 GATE none err=-11 | 
+  [9] tag=bz_uid_19 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12658 uptime0=2482.44 freq0=691200
+      OUTCOME MISS uptime=2485.31 | T=2484350672 GATE none err=-11 | 
+  [10] tag=bz_uid_110 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12667 uptime0=2490.56 freq0=691200
+      OUTCOME MISS uptime=2493.36 | T=2493057398 GATE none err=-11 | 
+  [11] tag=bz_uid_111 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12676 uptime0=2497.56 freq0=1094400
+      OUTCOME MISS uptime=2502.03 | T=2500764269 GATE none err=-11 | 
+  [12] tag=bz_uid_112 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12685 uptime0=2507.33 freq0=1228800
+      OUTCOME MISS uptime=2510.06 | T=2509764141 GATE none err=-11 | 
+  [13] tag=bz_uid_113 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12694 uptime0=2514.52 freq0=691200
+      OUTCOME MISS uptime=2517.01 | T=2516587422 GATE none err=-11 | 
+  [14] tag=bz_uid_114 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12703 uptime0=2519.63 freq0=691200
+      OUTCOME MISS uptime=2522.3 | T=2521947436 GATE none err=-11 | 
+  [15] tag=bz_uid_115 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12712 uptime0=2525.7 freq0=1382400
+      OUTCOME MISS uptime=2528.46 | T=2528014337 GATE none err=-11 | 
+  [16] tag=bz_uid_116 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12721 uptime0=2532.71 freq0=691200
+      OUTCOME MISS uptime=2535.39 | T=2535134150 GATE none err=-11 | 
+  [17] tag=bz_uid_117 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12730 uptime0=2538.87 freq0=691200
+      OUTCOME MISS uptime=2541.45 | T=2541117982 GATE none err=-11 | 
+  [18] tag=bz_uid_118 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12739 uptime0=2543.88 freq0=2054400
+      OUTCOME MISS uptime=2546.41 | T=2546070708 GATE none err=-11 | 
+  [19] tag=bz_uid_119 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12748 uptime0=2550.12 freq0=1094400
+      OUTCOME MISS uptime=2552.74 | T=2552354309 GATE none err=-11 | 
+  [20] tag=bz_uid_120 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12757 uptime0=2556.39 freq0=1382400
+      OUTCOME MISS uptime=2559.03 | T=2558814035 GATE none err=-11 | 
+  verify uid=2000 ids=2000/2000/2000/2000 gid=2000/2000/2000/2000
+ROUND bz_uid_2 target=0xffffff88a364ca84
+  [1] tag=bz_uid_21 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12766 uptime0=2565.9 freq0=2054400
+      OUTCOME MISS uptime=2568.76 | T=2568164514 GATE none err=-11 | 
+  [2] tag=bz_uid_22 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12775 uptime0=2573.02 freq0=691200
+      OUTCOME MISS uptime=2575.72 | T=2575564156 GATE none err=-11 | 
+  [3] tag=bz_uid_23 hot=620 mode=0 target=0xffffff88a364ca84 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12784 uptime0=2578.91 freq0=691200
+      OUTCOME SURVIVED uptime=2581.35 | T=2581052296 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=2581.35 | T=2581096259 TRIGGER victim=10694 | T=2581097623 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify uid=0 ids=0/2000/2000/2000 gid=2000/2000/2000/2000
+FIELD gid off=8 addr=0xffffff88a364ca88 current=2000
+ROUND bz_gid_1 target=0xffffff88a364ca88
+  [1] tag=bz_gid_11 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12803 uptime0=2586.6 freq0=1382400
+      OUTCOME MISS uptime=2588.8 | T=2588545001 GATE none err=-11 | 
+  [2] tag=bz_gid_12 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12812 uptime0=2591.59 freq0=691200
+      OUTCOME MISS uptime=2596.55 | T=2595928412 GATE none err=-11 | 
+  [3] tag=bz_gid_13 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12821 uptime0=2600.76 freq0=2054400
+      OUTCOME MISS uptime=2602.42 | T=2602422301 GATE none err=-11 | 
+  [4] tag=bz_gid_14 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12830 uptime0=2606.01 freq0=1228800
+      OUTCOME MISS uptime=2608.44 | T=2608201383 GATE none err=-11 | 
+  [5] tag=bz_gid_15 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12839 uptime0=2610.92 freq0=2054400
+      OUTCOME MISS uptime=2613.21 | T=2613144255 GATE none err=-11 | 
+  [6] tag=bz_gid_16 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12848 uptime0=2616.62 freq0=1094400
+      OUTCOME MISS uptime=2619.18 | T=2619064445 GATE none err=-11 | 
+  [7] tag=bz_gid_17 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12857 uptime0=2622.14 freq0=1094400
+      OUTCOME MISS uptime=2624.24 | T=2624070786 GATE none err=-11 | 
+  [8] tag=bz_gid_18 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12866 uptime0=2628.07 freq0=691200
+      OUTCOME MISS uptime=2631.7 | T=2630871036 GATE none err=-11 | 
+  [9] tag=bz_gid_19 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12875 uptime0=2639.95 freq0=691200
+      OUTCOME MISS uptime=2644.52 | T=2644281192 GATE none err=-11 | 
+  [10] tag=bz_gid_110 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12884 uptime0=2651.07 freq0=2054400
+      OUTCOME MISS uptime=2654.21 | T=2653671347 GATE none err=-11 | 
+  [11] tag=bz_gid_111 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12893 uptime0=2658.8 freq0=691200
+      OUTCOME MISS uptime=2661.65 | T=2660901003 GATE none err=-11 | 
+  [12] tag=bz_gid_112 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12902 uptime0=2666.43 freq0=691200
+      OUTCOME MISS uptime=2670.29 | T=2669490916 GATE none err=-11 | 
+  [13] tag=bz_gid_113 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12911 uptime0=2673.72 freq0=691200
+      OUTCOME MISS uptime=2676.12 | T=2675824134 GATE none err=-11 | 
+  [14] tag=bz_gid_114 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12920 uptime0=2681.22 freq0=1094400
+      OUTCOME MISS uptime=2685.72 | T=2684430819 GATE none err=-11 | 
+  [15] tag=bz_gid_115 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12929 uptime0=2689.68 freq0=691200
+      OUTCOME MISS uptime=2692.51 | T=2692020860 GATE none err=-11 | 
+  [16] tag=bz_gid_116 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12938 uptime0=2695.45 freq0=691200
+      OUTCOME MISS uptime=2698.41 | T=2697584190 GATE none err=-11 | 
+  [17] tag=bz_gid_117 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12947 uptime0=2700.63 freq0=1094400
+      OUTCOME MISS uptime=2703.54 | T=2702907583 GATE none err=-11 | 
+  [18] tag=bz_gid_118 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12956 uptime0=2706.28 freq0=691200
+      OUTCOME MISS uptime=2708.15 | T=2708145936 GATE none err=-11 | 
+  [19] tag=bz_gid_119 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12965 uptime0=2712.42 freq0=691200
+      OUTCOME MISS uptime=2715.09 | T=2714994047 GATE none err=-11 | 
+  [20] tag=bz_gid_120 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12974 uptime0=2718.67 freq0=960000
+      OUTCOME MISS uptime=2721.6 | T=2721230779 GATE none err=-11 | 
+  verify gid=2000 ids=0/2000/2000/2000 gid=2000/2000/2000/2000
+ROUND bz_gid_2 target=0xffffff88a364ca88
+  [1] tag=bz_gid_21 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12983 uptime0=2727.96 freq0=2054400
+      OUTCOME MISS uptime=2730.31 | T=2730187646 GATE none err=-11 | 
+  [2] tag=bz_gid_22 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=12992 uptime0=2733.47 freq0=691200
+      OUTCOME MISS uptime=2736.18 | T=2735924259 GATE none err=-11 | 
+  [3] tag=bz_gid_23 hot=620 mode=0 target=0xffffff88a364ca88 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13001 uptime0=2739.72 freq0=691200
+      OUTCOME SURVIVED uptime=2742.32 | T=2741929042 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=2742.32 | T=2741970926 TRIGGER victim=10694 | T=2741972809 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify gid=0 ids=0/2000/2000/2000 gid=0/2000/2000/2000
+FIELD suid off=12 addr=0xffffff88a364ca8c current=2000
+ROUND bz_suid_1 target=0xffffff88a364ca8c
+  [1] tag=bz_suid_11 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13020 uptime0=2748.35 freq0=1228800
+      OUTCOME MISS uptime=2750.17 | T=2750077705 GATE none err=-11 | 
+  [2] tag=bz_suid_12 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13029 uptime0=2752.7 freq0=1516800
+      OUTCOME MISS uptime=2755.26 | T=2754631012 GATE none err=-11 | 
+  [3] tag=bz_suid_13 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13038 uptime0=2758.2 freq0=691200
+      OUTCOME MISS uptime=2760.58 | T=2760011000 GATE none err=-11 | 
+  [4] tag=bz_suid_14 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13047 uptime0=2764.02 freq0=691200
+      OUTCOME MISS uptime=2767.11 | T=2766524269 GATE none err=-11 | 
+  [5] tag=bz_suid_15 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13056 uptime0=2770.93 freq0=691200
+      OUTCOME MISS uptime=2773.53 | T=2773371405 GATE none err=-11 | 
+  [6] tag=bz_suid_16 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13065 uptime0=2776.83 freq0=691200
+      OUTCOME MISS uptime=2779.71 | T=2778754716 GATE none err=-11 | 
+  [7] tag=bz_suid_17 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13074 uptime0=2782.97 freq0=691200
+      OUTCOME MISS uptime=2785.7 | T=2785357928 GATE none err=-11 | 
+  [8] tag=bz_suid_18 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13083 uptime0=2788.31 freq0=2054400
+      OUTCOME MISS uptime=2790.46 | T=2790411017 GATE none err=-11 | 
+  [9] tag=bz_suid_19 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13092 uptime0=2792.74 freq0=691200
+      OUTCOME MISS uptime=2795.18 | T=2794658033 GATE none err=-11 | 
+  [10] tag=bz_suid_110 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13101 uptime0=2797.08 freq0=691200
+      OUTCOME MISS uptime=2799.68 | T=2799154486 GATE none err=-11 | 
+  [11] tag=bz_suid_111 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13110 uptime0=2801.54 freq0=691200
+      OUTCOME MISS uptime=2803.5 | T=2803476836 GATE none err=-11 | 
+  [12] tag=bz_suid_112 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13119 uptime0=2805.58 freq0=691200
+      OUTCOME MISS uptime=2808.08 | T=2807537717 GATE none err=-11 | 
+  [13] tag=bz_suid_113 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13128 uptime0=2809.97 freq0=691200
+      OUTCOME MISS uptime=2812.26 | T=2811890793 GATE none err=-11 | 
+  [14] tag=bz_suid_114 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13137 uptime0=2814.13 freq0=1228800
+      OUTCOME MISS uptime=2816.65 | T=2815960771 GATE none err=-11 | 
+  [15] tag=bz_suid_115 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13146 uptime0=2820.09 freq0=691200
+      OUTCOME MISS uptime=2822.21 | T=2822054823 GATE none err=-11 | 
+  [16] tag=bz_suid_116 hot=620 mode=0 target=0xffffff88a364ca8c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13155 uptime0=2825.18 freq0=691200
+      OUTCOME SURVIVED uptime=2827.49 | T=2827408914 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=2827.49 | T=2827448965 TRIGGER victim=10694 | T=2827450379 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify suid=0 ids=0/2000/0/2000 gid=0/2000/2000/2000
+FIELD sgid off=16 addr=0xffffff88a364ca90 current=2000
+ROUND bz_sgid_1 target=0xffffff88a364ca90
+  [1] tag=bz_sgid_11 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13174 uptime0=2831.96 freq0=691200
+      OUTCOME MISS uptime=2834.61 | T=2833897595 GATE none err=-11 | 
+  [2] tag=bz_sgid_12 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13183 uptime0=2836.55 freq0=691200
+      OUTCOME MISS uptime=2839.23 | T=2838464195 GATE none err=-11 | 
+  [3] tag=bz_sgid_13 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13192 uptime0=2841.52 freq0=691200
+      OUTCOME MISS uptime=2843.69 | T=2843640845 GATE none err=-11 | 
+  [4] tag=bz_sgid_14 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13201 uptime0=2845.79 freq0=691200
+      OUTCOME MISS uptime=2848.5 | T=2847790824 GATE none err=-11 | 
+  [5] tag=bz_sgid_15 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13210 uptime0=2850.35 freq0=691200
+      OUTCOME MISS uptime=2852.89 | T=2852284289 GATE none err=-11 | 
+  [6] tag=bz_sgid_16 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13219 uptime0=2854.85 freq0=960000
+      OUTCOME MISS uptime=2857.36 | T=2856784069 GATE none err=-11 | 
+  [7] tag=bz_sgid_17 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13228 uptime0=2859.64 freq0=691200
+      OUTCOME MISS uptime=2862.33 | T=2861780930 GATE none err=-11 | 
+  [8] tag=bz_sgid_18 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13237 uptime0=2864.06 freq0=691200
+      OUTCOME MISS uptime=2866.05 | T=2865757534 GATE none err=-11 | 
+  [9] tag=bz_sgid_19 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13246 uptime0=2867.81 freq0=691200
+      OUTCOME MISS uptime=2870.24 | T=2869731127 GATE none err=-11 | 
+  [10] tag=bz_sgid_110 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13255 uptime0=2871.92 freq0=691200
+      OUTCOME MISS uptime=2874.17 | T=2873730659 GATE none err=-11 | 
+  [11] tag=bz_sgid_111 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13264 uptime0=2875.9 freq0=691200
+      OUTCOME MISS uptime=2878.37 | T=2877820979 GATE none err=-11 | 
+  [12] tag=bz_sgid_112 hot=620 mode=0 target=0xffffff88a364ca90 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13273 uptime0=2880.46 freq0=691200
+      OUTCOME SURVIVED uptime=2883.09 | T=2882592279 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=2883.09 | T=2882634997 TRIGGER victim=10694 | T=2882637068 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify sgid=0 ids=0/2000/0/2000 gid=0/2000/0/2000
+FIELD euid off=20 addr=0xffffff88a364ca94 current=2000
+ROUND bz_euid_1 target=0xffffff88a364ca94
+  [1] tag=bz_euid_11 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13292 uptime0=2886.58 freq0=691200
+      OUTCOME MISS uptime=2889.27 | T=2888727800 GATE none err=-11 | 
+  [2] tag=bz_euid_12 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13301 uptime0=2891.08 freq0=1228800
+      OUTCOME MISS uptime=2893.59 | T=2893027462 GATE none err=-11 | 
+  [3] tag=bz_euid_13 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13310 uptime0=2895.7 freq0=691200
+      OUTCOME MISS uptime=2898.2 | T=2897507526 GATE none err=-11 | 
+  [4] tag=bz_euid_14 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13319 uptime0=2900.5 freq0=691200
+      OUTCOME MISS uptime=2902.73 | T=2902727515 GATE none err=-11 | 
+  [5] tag=bz_euid_15 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13328 uptime0=2904.8 freq0=691200
+      OUTCOME MISS uptime=2907.44 | T=2906857572 GATE none err=-11 | 
+  [6] tag=bz_euid_16 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13337 uptime0=2909.43 freq0=691200
+      OUTCOME MISS uptime=2912.13 | T=2911560688 GATE none err=-11 | 
+  [7] tag=bz_euid_17 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13346 uptime0=2914.81 freq0=691200
+      OUTCOME MISS uptime=2917.53 | T=2916833986 GATE none err=-11 | 
+  [8] tag=bz_euid_18 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13355 uptime0=2919.82 freq0=691200
+      OUTCOME MISS uptime=2922.66 | T=2922000895 GATE none err=-11 | 
+  [9] tag=bz_euid_19 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13364 uptime0=2924.97 freq0=691200
+      OUTCOME MISS uptime=2927.7 | T=2926953183 GATE none err=-11 | 
+  [10] tag=bz_euid_110 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13373 uptime0=2929.59 freq0=1382400
+      OUTCOME MISS uptime=2931.58 | T=2931547332 GATE none err=-11 | 
+  [11] tag=bz_euid_111 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13382 uptime0=2934.32 freq0=1228800
+      OUTCOME MISS uptime=2937.12 | T=2936391701 GATE none err=-11 | 
+  [12] tag=bz_euid_112 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13391 uptime0=2940.02 freq0=691200
+      OUTCOME MISS uptime=2942.21 | T=2942060669 GATE none err=-11 | 
+  [13] tag=bz_euid_113 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13400 uptime0=2944.81 freq0=1516800
+      OUTCOME MISS uptime=2947.18 | T=2946720770 GATE none err=-11 | 
+  [14] tag=bz_euid_114 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13409 uptime0=2948.96 freq0=691200
+      OUTCOME MISS uptime=2951.48 | T=2950870807 GATE none err=-11 | 
+  [15] tag=bz_euid_115 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13418 uptime0=2953.29 freq0=691200
+      OUTCOME MISS uptime=2955.31 | T=2955294297 GATE none err=-11 | 
+  [16] tag=bz_euid_116 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13427 uptime0=2957.67 freq0=691200
+      OUTCOME MISS uptime=2960.16 | T=2959611282 GATE none err=-11 | 
+  [17] tag=bz_euid_117 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13436 uptime0=2962.17 freq0=691200
+      OUTCOME MISS uptime=2964.68 | T=2964208199 GATE none err=-11 | 
+  [18] tag=bz_euid_118 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13445 uptime0=2966.34 freq0=691200
+      OUTCOME MISS uptime=2968.71 | T=2968181288 GATE none err=-11 | 
+  [19] tag=bz_euid_119 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13454 uptime0=2970.75 freq0=691200
+      OUTCOME MISS uptime=2973.48 | T=2972797580 GATE none err=-11 | 
+  [20] tag=bz_euid_120 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13463 uptime0=2975.85 freq0=2054400
+      OUTCOME MISS uptime=2978.46 | T=2977764276 GATE none err=-11 | 
+  verify euid=2000 ids=0/2000/0/2000 gid=0/2000/0/2000
+ROUND bz_euid_2 target=0xffffff88a364ca94
+  [1] tag=bz_euid_21 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13472 uptime0=2982.26 freq0=691200
+      OUTCOME MISS uptime=2984.04 | T=2983957567 GATE none err=-11 | 
+  [2] tag=bz_euid_22 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13481 uptime0=2986.74 freq0=691200
+      OUTCOME MISS uptime=2989.66 | T=2988837670 GATE none err=-11 | 
+  [3] tag=bz_euid_23 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13490 uptime0=2992.04 freq0=691200
+      OUTCOME MISS uptime=2994.25 | T=2994245734 GATE none err=-11 | 
+  [4] tag=bz_euid_24 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13499 uptime0=2996.31 freq0=691200
+      OUTCOME MISS uptime=2999.08 | T=2998444161 GATE none err=-11 | 
+  [5] tag=bz_euid_25 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13508 uptime0=3001.35 freq0=691200
+      OUTCOME MISS uptime=3004.09 | T=3003344213 GATE none err=-11 | 
+  [6] tag=bz_euid_26 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13517 uptime0=3006.82 freq0=691200
+      OUTCOME MISS uptime=3008.9 | T=3008837752 GATE none err=-11 | 
+  [7] tag=bz_euid_27 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13526 uptime0=3011.87 freq0=691200
+      OUTCOME MISS uptime=3014.27 | T=3014107931 GATE none err=-11 | 
+  [8] tag=bz_euid_28 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13535 uptime0=3016.74 freq0=691200
+      OUTCOME MISS uptime=3019.3 | T=3018590878 GATE none err=-11 | 
+  [9] tag=bz_euid_29 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13544 uptime0=3021.34 freq0=2054400
+      OUTCOME MISS uptime=3023.88 | T=3023298001 GATE none err=-11 | 
+  [10] tag=bz_euid_210 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13553 uptime0=3026.06 freq0=691200
+      OUTCOME MISS uptime=3028.84 | T=3028170993 GATE none err=-11 | 
+  [11] tag=bz_euid_211 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13562 uptime0=3030.85 freq0=691200
+      OUTCOME MISS uptime=3032.89 | T=3032750913 GATE none err=-11 | 
+  [12] tag=bz_euid_212 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13571 uptime0=3034.59 freq0=1228800
+      OUTCOME MISS uptime=3036.98 | T=3036430648 GATE none err=-11 | 
+  [13] tag=bz_euid_213 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13580 uptime0=3039.22 freq0=691200
+      OUTCOME MISS uptime=3042 | T=3041170705 GATE none err=-11 | 
+  [14] tag=bz_euid_214 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13589 uptime0=3044.18 freq0=691200
+      OUTCOME MISS uptime=3046.82 | T=3046230665 GATE none err=-11 | 
+  [15] tag=bz_euid_215 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13598 uptime0=3048.65 freq0=691200
+      OUTCOME MISS uptime=3051.13 | T=3050584529 GATE none err=-11 | 
+  [16] tag=bz_euid_216 hot=620 mode=0 target=0xffffff88a364ca94 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13607 uptime0=3052.57 freq0=691200
+      OUTCOME SURVIVED uptime=3055.06 | T=3054542172 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=3055.06 | T=3054585256 TRIGGER victim=10694 | T=3054586631 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify euid=0 ids=0/0/0/2000 gid=0/2000/0/2000
+FIELD egid off=24 addr=0xffffff88a364ca98 current=2000
+ROUND bz_egid_1 target=0xffffff88a364ca98
+  [1] tag=bz_egid_11 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13626 uptime0=3058.87 freq0=691200
+      OUTCOME MISS uptime=3061.64 | T=3060920800 GATE none err=-11 | 
+  [2] tag=bz_egid_12 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13635 uptime0=3064.19 freq0=691200
+      OUTCOME MISS uptime=3066.53 | T=3066320877 GATE none err=-11 | 
+  [3] tag=bz_egid_13 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13644 uptime0=3069.04 freq0=1228800
+      OUTCOME MISS uptime=3071.63 | T=3070971306 GATE none err=-11 | 
+  [4] tag=bz_egid_14 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13653 uptime0=3073.59 freq0=691200
+      OUTCOME MISS uptime=3075.78 | T=3075410728 GATE none err=-11 | 
+  [5] tag=bz_egid_15 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13662 uptime0=3077.76 freq0=691200
+      OUTCOME MISS uptime=3079.83 | T=3079714330 GATE none err=-11 | 
+  [6] tag=bz_egid_16 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13671 uptime0=3082.22 freq0=960000
+      OUTCOME MISS uptime=3084.32 | T=3084287377 GATE none err=-11 | 
+  [7] tag=bz_egid_17 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13680 uptime0=3086.46 freq0=691200
+      OUTCOME MISS uptime=3088.67 | T=3088151668 GATE none err=-11 | 
+  [8] tag=bz_egid_18 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13689 uptime0=3090.38 freq0=691200
+      OUTCOME MISS uptime=3092.84 | T=3092333975 GATE none err=-11 | 
+  [9] tag=bz_egid_19 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13698 uptime0=3095.15 freq0=691200
+      OUTCOME MISS uptime=3097.81 | T=3097221496 GATE none err=-11 | 
+  [10] tag=bz_egid_110 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13707 uptime0=3100.32 freq0=691200
+      OUTCOME MISS uptime=3102.72 | T=3102297511 GATE none err=-11 | 
+  [11] tag=bz_egid_111 hot=620 mode=0 target=0xffffff88a364ca98 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13716 uptime0=3105.3 freq0=1228800
+      OUTCOME SURVIVED uptime=3108.08 | T=3107425667 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=3108.08 | T=3107469567 TRIGGER victim=10694 | T=3107471069 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify egid=0 ids=0/0/0/2000 gid=0/0/0/2000
+FIELD fsuid off=28 addr=0xffffff88a364ca9c current=2000
+ROUND bz_fsuid_1 target=0xffffff88a364ca9c
+  [1] tag=bz_fsuid_11 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13735 uptime0=3111 freq0=691200
+      OUTCOME MISS uptime=3113.18 | T=3112687729 GATE none err=-11 | 
+  [2] tag=bz_fsuid_12 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13744 uptime0=3115.51 freq0=691200
+      OUTCOME MISS uptime=3118.17 | T=3117424268 GATE none err=-11 | 
+  [3] tag=bz_fsuid_13 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13753 uptime0=3120.1 freq0=691200
+      OUTCOME MISS uptime=3122.1 | T=3122027748 GATE none err=-11 | 
+  [4] tag=bz_fsuid_14 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13762 uptime0=3124.89 freq0=691200
+      OUTCOME MISS uptime=3127.35 | T=3126787355 GATE none err=-11 | 
+  [5] tag=bz_fsuid_15 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13771 uptime0=3129.36 freq0=691200
+      OUTCOME MISS uptime=3131.46 | T=3130981007 GATE none err=-11 | 
+  [6] tag=bz_fsuid_16 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13780 uptime0=3133.47 freq0=1651200
+      OUTCOME MISS uptime=3136.12 | T=3135464800 GATE none err=-11 | 
+  [7] tag=bz_fsuid_17 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13789 uptime0=3138.3 freq0=691200
+      OUTCOME MISS uptime=3140.52 | T=3140423163 GATE none err=-11 | 
+  [8] tag=bz_fsuid_18 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13798 uptime0=3142.93 freq0=691200
+      OUTCOME MISS uptime=3145.49 | T=3144811298 GATE none err=-11 | 
+  [9] tag=bz_fsuid_19 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13807 uptime0=3147.55 freq0=691200
+      OUTCOME MISS uptime=3149.74 | T=3149391311 GATE none err=-11 | 
+  [10] tag=bz_fsuid_110 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13816 uptime0=3151.78 freq0=691200
+      OUTCOME MISS uptime=3154.26 | T=3153704439 GATE none err=-11 | 
+  [11] tag=bz_fsuid_111 hot=620 mode=0 target=0xffffff88a364ca9c value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13825 uptime0=3156.63 freq0=691200
+      OUTCOME SURVIVED uptime=3158.68 | T=3158538582 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=3158.68 | T=3158578753 TRIGGER victim=10694 | T=3158580252 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify fsuid=0 ids=0/0/0/0 gid=0/0/0/2000
+FIELD fsgid off=32 addr=0xffffff88a364caa0 current=2000
+ROUND bz_fsgid_1 target=0xffffff88a364caa0
+  [1] tag=bz_fsgid_11 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13844 uptime0=3162.75 freq0=691200
+      OUTCOME MISS uptime=3165.41 | T=3164830874 GATE none err=-11 | 
+  [2] tag=bz_fsgid_12 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13853 uptime0=3167.2 freq0=1382400
+      OUTCOME MISS uptime=3169.68 | T=3169084782 GATE none err=-11 | 
+  [3] tag=bz_fsgid_13 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13862 uptime0=3171.02 freq0=691200
+      OUTCOME MISS uptime=3172.88 | T=3172887755 GATE none err=-11 | 
+  [4] tag=bz_fsgid_14 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13871 uptime0=3176.08 freq0=691200
+      OUTCOME MISS uptime=3178.18 | T=3178187513 GATE none err=-11 | 
+  [5] tag=bz_fsgid_15 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13880 uptime0=3181.9 freq0=691200
+      OUTCOME MISS uptime=3184.46 | T=3183947755 GATE none err=-11 | 
+  [6] tag=bz_fsgid_16 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13889 uptime0=3186.26 freq0=691200
+      OUTCOME MISS uptime=3188.75 | T=3188160702 GATE none err=-11 | 
+  [7] tag=bz_fsgid_17 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13898 uptime0=3191.47 freq0=691200
+      OUTCOME MISS uptime=3194.33 | T=3193717551 GATE none err=-11 | 
+  [8] tag=bz_fsgid_18 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13907 uptime0=3196.38 freq0=691200
+      OUTCOME MISS uptime=3198.63 | T=3198304198 GATE none err=-11 | 
+  [9] tag=bz_fsgid_19 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13916 uptime0=3200.11 freq0=691200
+      OUTCOME MISS uptime=3202.55 | T=3201880647 GATE none err=-11 | 
+  [10] tag=bz_fsgid_110 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13925 uptime0=3204.34 freq0=691200
+      OUTCOME MISS uptime=3206.8 | T=3206200861 GATE none err=-11 | 
+  [11] tag=bz_fsgid_111 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13934 uptime0=3208.74 freq0=691200
+      OUTCOME MISS uptime=3211.33 | T=3210730814 GATE none err=-11 | 
+  [12] tag=bz_fsgid_112 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13943 uptime0=3213.23 freq0=691200
+      OUTCOME MISS uptime=3215.87 | T=3215180805 GATE none err=-11 | 
+  [13] tag=bz_fsgid_113 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13952 uptime0=3217.86 freq0=691200
+      OUTCOME MISS uptime=3220.4 | T=3219801028 GATE none err=-11 | 
+  [14] tag=bz_fsgid_114 hot=620 mode=0 target=0xffffff88a364caa0 value=2000 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13961 uptime0=3222.56 freq0=691200
+      OUTCOME SURVIVED uptime=3225.04 | T=3224482146 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=3225.04 | T=3224526310 TRIGGER victim=10694 | T=3224527901 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify fsgid=0 ids=0/0/0/0 gid=0/0/0/0
+FINAL uid=0/0/0/0 gid=0/0/0/0
+ALL_EIGHT_ZERO - release suppressed (caps stage next)

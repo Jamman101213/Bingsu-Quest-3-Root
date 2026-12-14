@@ -1,0 +1,13 @@
+ROOTBEER_RESULT=1
+payload_rc=0
+magiskd=26908
+enforce=0
+su_path=present
+root_backend=magisk
+tmp_su=lrwxrwxrwx /system/bin/su
+daemon_sock=/data/local/tmp/rootbeer_daemon.sock
+daemon_start=yes
+daemon_probe=yes
+daemon_guard=yes
+magisk_attempt=yes
+manager=com.singularity.magisk

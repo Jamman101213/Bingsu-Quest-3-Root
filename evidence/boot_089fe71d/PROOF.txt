@@ -1,0 +1,98 @@
+# Bingsu Quest 3 root proof - boot 089fe71d-a9fa-4bfb-850a-eea2df4d4263
+
+Captured live over ADB after release. Runtime only: no partition was written.
+
+## Device / boot
+captured_utc=2026-12-14T01:10:46.1285521Z
+device=eureka
+model=Quest 3
+kernel=5.10.252-g3da587732ff5
+build=UP1A.231005.007.A1
+boot_id=089fe71d-a9fa-4bfb-850a-eea2df4d4263
+uptime=3466.40 18402.80
+
+## SELinux
+getenforce=Permissive
+enforce=0
+
+## Root from a fresh ADB shell
+su_path=/system_ext/bin/su
+su_id=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:magisk:s0
+su_id_u=0
+magiskd_pid=26908
+rb_daemon_pid=26733
+
+## rootbeer_result
+ROOTBEER_RESULT=1
+payload_rc=0
+magiskd=26908
+enforce=0
+su_path=present
+root_backend=magisk
+tmp_su=lrwxrwxrwx /system/bin/su
+daemon_sock=/data/local/tmp/rootbeer_daemon.sock
+daemon_start=yes
+daemon_probe=yes
+daemon_guard=yes
+magisk_attempt=yes
+manager=com.singularity.magisk
+
+## Credential + release (holder log)
+MARKER seen
+PRE uid=0/0/0/0 gid=0/0/0/0
+PRE CapInh:	0000000000000000
+PRE CapPrm:	0000000000000000
+PRE CapEff:	0000000000000000
+PRE CapBnd:	00000000ffffffff
+PRE CapAmb:	0000000000000000
+PRE NoNewPrivs:	0
+PRE Seccomp:	0
+PRE Seccomp_filters:	0
+PRE SECUREBITS=0
+SETUID0 skip-payload-already-0
+SETGID0 skip-payload-already-0
+POST uid=0/0/0/0 gid=0/0/0/0
+POST CapInh:	0000000000000000
+POST CapPrm:	0000000000000000
+POST CapEff:	0000000000000000
+POST CapBnd:	00000000ffffffff
+POST CapAmb:	0000000000000000
+POST NoNewPrivs:	0
+POST Seccomp:	0
+POST Seccomp_filters:	0
+POST SECUREBITS=0
+BINGSU_ROOT_OK
+EXEC payload=/data/local/tmp/bingsu_payload.sh
+
+## Identity printed by the released payload
+--- identity ---
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+--- capabilities before Lantern ---
+CapInh:	0000000000000000
+CapPrm:	00000000ffffffff
+CapEff:	00000000ffffffff
+CapBnd:	00000000ffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+
+## Cap stage final
+FINAL securebits=0 Inh=0x0 Prm=0x0 Eff=0x0 Bnd=0xffffffff Amb=0x0
+CAPS_READY - next exec at uid 0 will get full caps from cap_bset
+
+## Aftermath (post-verification)
+At 17:13:24 a Magisk runtime sepolicy load reset SELinux to Enforcing
+(dmesg: SELinux: avc: op=load_policy lsm=selinux seqno=3 res=1).
+This did not affect the running root: su -c 'id -u' still returned 0 and magiskd stayed up.
+Permissive was only required for the exploit's tracepoint stage; the release state at 17:10 is recorded above.
+
+## Payload provenance (md5)
+Bingsu-specific files pushed from the local Bingsu repo:
+  uar_exp_m16          55237a9c59aab4a41c3e3cf01e6f92f8
+  bingsu_hold_caps2    0de6d310345bda02db81b7b1ec7d1e9c
+  filterprobe2         350e1e43fefa2d0da897696bf3bda532
+  bingsu_payload.sh    9edba25052b1bddf68fe37f4f7c4f229
+Lantern runtime scripts on device were the authorized ROOTBEER-Lantern copies:
+  session.sh           08d2d614fa0fcd6080d0daf34d9b65f4  (ROOTBEER-Lantern/scripts/session.sh)
+  singularity_magisk.sh 1c0a6e5e9cb78e474d415dd73769fdd3 (ROOTBEER-Lantern/magisk/singularity_magisk.sh)
+  guard.sh             d3d1174d1f92996ed01e48542076d3ee  (ROOTBEER-Lantern/scripts/guard.sh)
+  singularity-Magisk.apk 732dc7d1727af1c50ba1e656add20c9f (matches HorizonX asset)

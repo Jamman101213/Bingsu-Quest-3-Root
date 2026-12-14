@@ -1,0 +1,54 @@
+BOOT 089fe71d-a9fa-4bfb-850a-eea2df4d4263 cred=0xffffff88a364ca80 pid=24693
+IDS_ZERO uid=0/0/0/0 gid=0/0/0/0
+CAPS_START Inh=0x0 Prm=0x0 Eff=0x0 Bnd=0xc0 Amb=0x0
+SECUREBITS_START=47
+FIELD securebits off=36 addr=0xffffff88a364caa4 current=0x2f want=0x0 sub=47
+ROUND bzcap_securebits_1 target=0xffffff88a364caa4
+  [1] tag=bzcap_securebits_11 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13980 uptime0=3275.62 freq0=691200
+      OUTCOME MISS uptime=3278.11 | T=3277574499 GATE none err=-11 | 
+  [2] tag=bzcap_securebits_12 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13989 uptime0=3279.8 freq0=691200
+      OUTCOME MISS uptime=3282.38 | T=3281799991 GATE none err=-11 | 
+  [3] tag=bzcap_securebits_13 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=13998 uptime0=3284.27 freq0=1228800
+      OUTCOME MISS uptime=3286.94 | T=3286294280 GATE none err=-11 | 
+  [4] tag=bzcap_securebits_14 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14007 uptime0=3289.2 freq0=691200
+      OUTCOME MISS uptime=3291.85 | T=3291260616 GATE none err=-11 | 
+  [5] tag=bzcap_securebits_15 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14016 uptime0=3294.01 freq0=691200
+      OUTCOME MISS uptime=3296.64 | T=3295997405 GATE none err=-11 | 
+  [6] tag=bzcap_securebits_16 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14025 uptime0=3298.5 freq0=691200
+      OUTCOME MISS uptime=3300.98 | T=3300430762 GATE none err=-11 | 
+  [7] tag=bzcap_securebits_17 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14034 uptime0=3303.04 freq0=691200
+      OUTCOME MISS uptime=3305.6 | T=3304977479 GATE none err=-11 | 
+  [8] tag=bzcap_securebits_18 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14043 uptime0=3307.63 freq0=691200
+      OUTCOME MISS uptime=3310.21 | T=3309554327 GATE none err=-11 | 
+  [9] tag=bzcap_securebits_19 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14052 uptime0=3312.35 freq0=691200
+      OUTCOME MISS uptime=3315.02 | T=3314397653 GATE none err=-11 | 
+  [10] tag=bzcap_securebits_110 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14061 uptime0=3317.11 freq0=691200
+      OUTCOME MISS uptime=3319.56 | T=3319026763 GATE none err=-11 | 
+  [11] tag=bzcap_securebits_111 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14070 uptime0=3321.35 freq0=691200
+      OUTCOME MISS uptime=3323.61 | T=3323317409 GATE none err=-11 | 
+  [12] tag=bzcap_securebits_112 hot=620 mode=0 target=0xffffff88a364caa4 value=47 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14079 uptime0=3325.71 freq0=1094400
+      OUTCOME SURVIVED uptime=3327.99 | T=3327795755 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=3327.99 | T=3327836258 TRIGGER victim=10694 | T=3327837680 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify securebits=0
+FIELD cap_bset off=64 addr=0xffffff88a364cac0 current=0xc0 want=0xffffffff sub=193
+ROUND bzcap_cap_bset_1 target=0xffffff88a364cac0
+  [1] tag=bzcap_cap_bset_11 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14098 uptime0=3334.48 freq0=691200
+      OUTCOME MISS uptime=3336.34 | T=3336311062 GATE none err=-11 | 
+  [2] tag=bzcap_cap_bset_12 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14107 uptime0=3338.14 freq0=691200
+      OUTCOME MISS uptime=3340.28 | T=3340150623 GATE none err=-11 | 
+  [3] tag=bzcap_cap_bset_13 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14116 uptime0=3342.05 freq0=691200
+      OUTCOME MISS uptime=3344.05 | T=3343933948 GATE none err=-11 | 
+  [4] tag=bzcap_cap_bset_14 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14125 uptime0=3346.12 freq0=691200
+      OUTCOME MISS uptime=3348.55 | T=3348120700 GATE none err=-11 | 
+  [5] tag=bzcap_cap_bset_15 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14134 uptime0=3350.87 freq0=2054400
+      OUTCOME MISS uptime=3353.53 | T=3352797587 GATE none err=-11 | 
+  [6] tag=bzcap_cap_bset_16 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14143 uptime0=3355.3 freq0=691200
+      OUTCOME MISS uptime=3357.76 | T=3357187585 GATE none err=-11 | 
+  [7] tag=bzcap_cap_bset_17 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14152 uptime0=3359.24 freq0=691200
+      OUTCOME MISS uptime=3361.83 | T=3361217503 GATE none err=-11 | 
+  [8] tag=bzcap_cap_bset_18 hot=620 mode=0 target=0xffffff88a364cac0 value=193 users=1 dtor=0xffffffe0508400c0 attempts=1 spin=0 l0=14161 uptime0=3362.95 freq0=691200
+      OUTCOME SURVIVED uptime=3364.91 | T=3364715623 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0 | OUTCOME SURVIVED uptime=3364.91 | T=3364756770 TRIGGER victim=10694 | T=3364758108 SURVIVED uid=2000 euid=2000
+  STOP: non-MISS outcome
+  verify cap_bset=0xffffffff
+FINAL securebits=0 Inh=0x0 Prm=0x0 Eff=0x0 Bnd=0xffffffff Amb=0x0
+CAPS_READY - next exec at uid 0 will get full caps from cap_bset

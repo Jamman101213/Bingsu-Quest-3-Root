@@ -8,13 +8,18 @@
 | Kernel | `5.10.252-g3da587732ff5` (aarch64, Qualcomm g3da5) |
 | Boot (ID proof) | `9f6185b4-f943-4211-9d9d-475129fdda8b` |
 | Boot (caps + Magisk) | `c6c14247-6b03-4cce-b6ed-71f1b764a0d1` |
+| Boot (full chain + payload, 2026-12-13) | `089fe71d-a9fa-4bfb-850a-eea2df4d4263` |
 | SELinux at start | Enforcing |
-| SELinux at root | Permissive |
+| SELinux at release | Permissive |
 | Proof | `uid=0(root) gid=0(root) ...` from `/system/bin/id` |
 | Magisk | `magiskd` up; `su -c id` returns root from the shell UID and from a real app UID; `/system/bin/su` shares dev:inode with `magiskd` |
 
 This repository contains the exact harness source and the supporting probes that
 produced the proof. No partition was written; the whole chain is runtime-only.
+
+The 2026-12-13 full chain (eight ID fields, both cap writes, payload release,
+and `su` verification) is preserved under `evidence/boot_089fe71d/`:
+`PROOF.txt` plus the zeroing, capability, holder and Lantern session logs.
 
 The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed
@@ -50,6 +55,11 @@ to turn the race into a controlled 32-bit kernel decrement, then into UID 0.
    `singularity_magisk.sh` (authorized runtime payload). This starts
    `magiskd` and mirrors `/system/bin` with a tmpfs so `su` has the same
    dev:inode as the daemon; no partition is written.
+
+A Magisk runtime sepolicy load can later reset SELinux to Enforcing (seen on
+boot `089fe71d`: `op=load_policy ... seqno=3`). That does not disturb the
+already-running `magiskd`/`su`; Permissive is only needed for the
+tracepoint-filter stage.
 
 The exploit process itself still reports `uid=2000`; the write targets a global
 (SELinux) or the *other* process's cred (step 4). That is expected.
