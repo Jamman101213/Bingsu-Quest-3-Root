@@ -1,0 +1,36 @@
+exp delay_us=80 lead_ns=0 base=380000 cbpflen=634 hot=620 mode=0 plen=4096 sleep_us=1000000 target=0xffffff8782fce340 dec=0xc1 users=1 guard_only=0 sf=0 spin=0 hop=0 rphot=0
+exp mss=0 qskew=0 prestart=0/0 cpus(o=0 m=4 v=2 q=3) self=0 qlisten=0 prestage=0/0 pdata=0 spy=0/1/0
+T=1198742644 start delay=80 lead=0 plen=4096 target=0xffffff8782fce340 dec=0xc1 users=1 dry=0 buddy0=0
+GUARDS listener
+GUARDS created=1648
+T=1198791917 guards created=1648 buddy0=0
+T=1198798529 guards prime armed
+GUARDS prearmed
+T=1198809993 guards prearmed buddy0=0
+SPRAY prepared=3696 pre=2464 post=1232
+T=1199160369 spray prepared=3696 pre=2464 post=1232
+T=1199169906 pre spray entered=2464 returned=0 err=0 buddy0=0
+T=1199204817 pre spray settled err=0 entered=2464 returned=0 buddy0=0
+[1] ooo=1 after=1 rmem=0 backlog=0 vl=0 ql=0 l=1 v=1 inflight=1 send_us=290.4 gate=1 t(m0=88.2 m1=94.7 c1=165.4 v1=201.5 done=290.6 ce=115 est_v=167.0 est_q=202.7 rmem_us=1)
+  err-wake t=292.6 poll_us=197.5 morph_end_us=197.9 ev=0x19
+T=1200220745 round attempt=1 err=0
+GATE attempt=1 victim=10694 q=10695 old=10696 ooo=1 after=1
+T=1200222345 GATE ok attempt=1 victim=10694 q=10695 ooo=1 after=1 buddy0=0
+GUARDS postarmed
+T=1200234555 guards postarmed buddy0=0
+DRAIN first ok
+T=1200236777 drain first ok buddy0=0
+Q closed
+T=1200237461 q closed buddy0=0
+DRAIN post ok
+T=1200238633 drain post ok buddy0=0
+RECLAIM ok
+T=1200243102 reclaim ok buddy0=0
+T=1200248569 spray entered=1232 returned=0 err=0 buddy0=0
+T=1200267250 spray settled err=0 entered=1232 returned=0 buddy0=0
+TRIGGER
+T=1200268847 TRIGGER victim=10694
+TRIGGER returned 0 errno=0
+T=1200269683 TRIGGER returned=0 errno=0
+SURVIVED uid=2000 euid=2000
+T=1200270432 SURVIVED uid=2000 euid=2000

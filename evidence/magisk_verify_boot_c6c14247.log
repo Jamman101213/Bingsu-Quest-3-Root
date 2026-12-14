@@ -1,0 +1,22 @@
+﻿outer=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:magisk:s0
+85:2 /system/bin/magisk
+85:2 /system/bin/su
+85:2 /proc/28653/exe
+--- policy for manager 10183 ---
+uid=10183|policy=2|until=0|logging=1|notification=0
+--- asuid drop test ---
+uid=10183(u0_a183) gid=10183(u0_a183) groups=10183(u0_a183) context=u:r:magisk:s0
+--- app-uid su test ---
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:magisk:s0
+app_su_rc=0
+--- magisk state ---
+path=/debug_ramdisk
+version=1db2ceaf:MAGISK:D
+drwx------ 10 root root 4096 2026-12-13 15:09 /data/adb
+drwxrwxrwx  2 root root 4096 2026-09-23 06:26 /data/adb/magisk
+drwxrwxrwx  6 root root  160 2026-12-13 15:09 /debug_ramdisk/.magisk
+modules:
+total 4
+drwxr-xr-x 5 root root 4096 2026-12-06 14:08 zygisk_vector
+--- done ---
+
