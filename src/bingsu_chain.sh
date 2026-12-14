@@ -1,0 +1,56 @@
+#!/system/bin/sh
+# One-boot cred chain after SELinux is Permissive and bingsu_hold_fast is
+# already running.  Writes the three fast-path fields in order, verifying each
+# on-device, then touches the holder marker so it execs asuid 0.
+#
+# usage: bingsu_chain.sh EUID_TARGET SEC_TARGET CAP_TARGET DTOR HOLDER PID [PORT_BASE]
+TMP=/data/local/tmp
+EUID_T="$1"
+SEC_T="$2"
+CAP_T="$3"
+DTOR="$4"
+HOLDER="$5"
+PORT="${6:-53500}"
+CHAIN="$TMP/chain.status"
+BOOT=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
+
+: > "$CHAIN"
+
+step() {
+	name="$1"
+	tgt="$2"
+	val="$3"
+	field="$4"
+	max="$5"
+	st="$TMP/g_${name}.status"
+	lg="$TMP/g_${name}.log"
+	"$TMP/bingsu_gate.sh" "$tgt" "$val" "$DTOR" "$HOLDER" "$field" "$max" \
+		"$st" "$lg" 1000000 "$PORT" 4096 620 0 0 80 0 0
+	rc=$?
+	s=$(cat "$st" 2>/dev/null)
+	echo "$name rc=$rc $s" >> "$CHAIN"
+	case "$s" in
+	GATE_DONE*ok*) return 0 ;;
+	*) return 1 ;;
+	esac
+}
+
+if [ "$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)" != "$BOOT" ]; then
+	echo "ABORT reboot" >> "$CHAIN"
+	exit 3
+fi
+if [ ! -d "/proc/$HOLDER" ]; then
+	echo "ABORT holder-gone" >> "$CHAIN"
+	exit 2
+fi
+
+step euid "$EUID_T" 2000 euid 8 || exit 1
+PORT=$((PORT + 2000))
+step sec "$SEC_T" 47 securebits 8 || exit 1
+PORT=$((PORT + 2000))
+step cap "$CAP_T" 193 capbnd 8 || exit 1
+
+# All three fields verified: let the holder release through asuid 0.
+touch "$TMP/bingsu_go"
+echo "CHAIN_ALL_OK" >> "$CHAIN"
+exit 0

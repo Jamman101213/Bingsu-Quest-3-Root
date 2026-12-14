@@ -84,6 +84,10 @@ static int fast_lane;		/* morph thread drives vfd's connect itself */
  * clones the parent, holding the clone back until the q lane has queued
  * V.  spin_hold_us == 0 disables this. */
 static unsigned int spin_hold_us;
+/* Opt-in via BINGSU_EARLY_RETRY=<us>: retry the pre-connect L/V sends on
+ * EAGAIN until the simultaneous open reaches ESTABLISHED, instead of waiting
+ * for connect_until() and paying a second, later send. */
+static unsigned int early_retry_us;
 static atomic_int spin_release;	/* q lane queued V (or aborted) */
 static uint64_t spin_wake_ns;
 
@@ -116,6 +120,7 @@ struct old_arg {
 	uint64_t send_ns;
 	uint64_t t_send0, t_send1;
 	uint64_t freq_after;
+	unsigned int send_retries;
 };
 
 struct lane {
@@ -131,6 +136,8 @@ struct lane {
 	bool peer_inflight_at_v, peer_inflight_sampled;
 	bool pre_data;		/* L/V were queued before the lane started */
 	int first_connect_errno, final_error;
+	int early_errno;	/* errno from the pre-connect V send */
+	unsigned int early_state;	/* q socket TCP state after that send */
 	ssize_t early_l, early_v, late_l, late_v;
 	bool v_early;
 	uint64_t t_go_exit, t_conn0, t_conn1, t_v0, t_v1, t_v_done, t_est;
@@ -952,8 +959,28 @@ static void *old_thread(void *opaque)
 			ssize_t n = send_with_extopts(a->fd, pdata, p_payload);
 			if (n != (ssize_t)p_payload)
 				atomic_store(&a->error, n < 0 ? errno : EIO);
-		} else if (send_once(a->fd, pdata, p_payload)) {
-			atomic_store(&a->error, errno ? errno : EIO);
+		} else {
+			/* The old socket can still be SYN_SENT when the race
+			 * starts.  A one-shot send then returns EAGAIN before
+			 * the simultaneous open completes and the round is
+			 * lost.  Retry tightly so the P data is queued the
+			 * instant the socket turns ESTABLISHED. */
+			uint64_t dl = t0 + 1000000ULL;
+			int se;
+
+			a->send_retries = 0;
+			for (;;) {
+				se = send_once(a->fd, pdata, p_payload);
+				if (se != EAGAIN)
+					break;
+				a->send_retries++;
+				if (mono_ns() >= dl || stopping() ||
+				    atomic_load(&a->cancel))
+					break;
+				relax_cpu();
+			}
+			if (se)
+				atomic_store(&a->error, se);
 		}
 		a->send_ns = mono_ns() - t0;
 		a->t_send1 = mono_ns();
@@ -1123,15 +1150,65 @@ static void *lane_thread(void *opaque)
 		 * retries after connect_until().  When the prestage already
 		 * queued the data, do not send it a second time. */
 		if (!(l->pre_data && l->l_done)) {
-			l->early_l = send(l->fd, lost, sizeof lost,
-					  MSG_DONTWAIT | MSG_NOSIGNAL);
-			l->l_done = l->early_l == (ssize_t)sizeof lost;
+			if (early_retry_us) {
+				uint64_t dl = mono_ns() +
+					(uint64_t)early_retry_us * 1000ULL;
+				for (;;) {
+					ssize_t n = send(l->fd, lost, sizeof lost,
+							 MSG_DONTWAIT | MSG_NOSIGNAL);
+					l->early_l = n;
+					if (n == (ssize_t)sizeof lost) {
+						l->l_done = true;
+						break;
+					}
+					if ((errno != EAGAIN && errno != EWOULDBLOCK) ||
+					    mono_ns() >= dl || stopping() ||
+					    atomic_load(&l->cancel))
+						break;
+					relax_cpu();
+				}
+			} else {
+				l->early_l = send(l->fd, lost, sizeof lost,
+						  MSG_DONTWAIT | MSG_NOSIGNAL);
+				l->l_done = l->early_l == (ssize_t)sizeof lost;
+			}
 		}
 		l->t_v0 = mono_ns();
-		if (!(l->pre_data && l->v_done))
-			sample_v(l, send(l->fd, vdata, sizeof vdata,
-					 MSG_DONTWAIT | MSG_NOSIGNAL), true);
+		if (!(l->pre_data && l->v_done)) {
+			if (early_retry_us) {
+				uint64_t dl = mono_ns() +
+					(uint64_t)early_retry_us * 1000ULL;
+				int first_err = 0;
+
+				for (;;) {
+					ssize_t ev = send(l->fd, vdata, sizeof vdata,
+							  MSG_DONTWAIT | MSG_NOSIGNAL);
+					if (ev < 0 && !first_err)
+						first_err = errno;
+					sample_v(l, ev, true);
+					if (l->v_done)
+						break;
+					if ((errno != EAGAIN && errno != EWOULDBLOCK) ||
+					    mono_ns() >= dl || stopping() ||
+					    atomic_load(&l->cancel))
+						break;
+					relax_cpu();
+				}
+				l->early_errno = first_err;
+			} else {
+				ssize_t ev = send(l->fd, vdata, sizeof vdata,
+						  MSG_DONTWAIT | MSG_NOSIGNAL);
+				l->early_errno = ev < 0 ? errno : 0;
+				sample_v(l, ev, true);
+			}
+		}
 		l->t_v1 = mono_ns();
+		if (diag >= 2 && l->early_errno) {
+			unsigned int st = 0, oo = 0;
+
+			if (!read_state_ooo(l->fd, &st, &oo))
+				l->early_state = st;
+		}
 	}
 	l->final_error = connect_until(l->fd,
 				       (struct sockaddr *)&l->destination,
@@ -1682,8 +1759,9 @@ static int run_round(const struct sock_filter *filter, unsigned int attempt,
 			(double)(vl.t_v1 - old.t_send0) / 1000.0);
 	if (diag && old.t_send0)
 		fprintf(stderr,
-			"  lane-q early=%zd/%zd late=%zd/%zd est=%.1f v0=%.1f v1=%.1f late0=%.1f late1=%.1f lv0=%.1f vdone_at=%.1f v_early=%d\n",
-			ql.early_l, ql.early_v, ql.late_l, ql.late_v,
+			"  lane-q early=%zd/%zd eerr=%d estate=%u late=%zd/%zd est=%.1f v0=%.1f v1=%.1f late0=%.1f late1=%.1f lv0=%.1f vdone_at=%.1f v_early=%d\n",
+			ql.early_l, ql.early_v, ql.early_errno, ql.early_state,
+			ql.late_l, ql.late_v,
 			pl->t_est ? (double)(pl->t_est - old.t_send0) / 1000.0 : -1.0,
 			pl->t_v0 ? (double)(pl->t_v0 - old.t_send0) / 1000.0 : -1.0,
 			pl->t_v1 ? (double)(pl->t_v1 - old.t_send0) / 1000.0 : -1.0,
@@ -1828,7 +1906,7 @@ static int run_round(const struct sock_filter *filter, unsigned int attempt,
 	out->ooo = ooo;
 	out->ooo_after = ooo_after;
 	fprintf(stderr,
-		"[%u] ooo=%u after=%u rmem=%u backlog=%u vl=%d ql=%d l=%d v=%d inflight=%d send_us=%.1f gate=%d t(m0=%.1f m1=%.1f c1=%.1f v1=%.1f done=%.1f ce=%d est_v=%.1f est_q=%.1f rmem_us=%llu)\n",
+		"[%u] ooo=%u after=%u rmem=%u backlog=%u vl=%d ql=%d l=%d v=%d inflight=%d send_us=%.1f gate=%d t(m0=%.1f m1=%.1f c1=%.1f v1=%.1f done=%.1f ce=%d est_v=%.1f est_q=%.1f rmem_us=%llu retry=%u)\n",
 		attempt, ooo, ooo_after, rmem, backlog, vl.final_error,
 		ql.final_error, pl->l_before_v, pl->v_done,
 		pl->peer_inflight_at_v, (double)old.send_ns / 1000.0, (int)gate,
@@ -1840,7 +1918,8 @@ static int run_round(const struct sock_filter *filter, unsigned int attempt,
 		vl.first_connect_errno,
 		(double)(vl.t_est - old.t_send0) / 1000.0,
 		(double)(ql.t_est - old.t_send0) / 1000.0,
-		(unsigned long long)out->rmem_clear_us);
+		(unsigned long long)out->rmem_clear_us,
+		old.send_retries);
 	if (old.t_send0) {
 		if (out->err_wake_ns)
 			fprintf(stderr,
@@ -2889,6 +2968,12 @@ int main(int argc, char **argv)
 		attempts = 1;
 	if (guard_only == 6)
 		drop_p = 1;
+	{
+		const char *er = getenv("BINGSU_EARLY_RETRY");
+
+		if (er)
+			early_retry_us = (unsigned int)strtoul(er, NULL, 0);
+	}
 	filter = build_filter();
 	if (!filter) {
 		fprintf(stderr, "filter build failed\n");
@@ -2906,12 +2991,13 @@ int main(int argc, char **argv)
 	g_reclaim_cpus[2] = morph_cpu;
 	g_reclaim_cpus[3] = old_cpu;
 	fprintf(stderr,
-		"exp delay_us=%u lead_ns=%llu base=%u cbpflen=%u hot=%u mode=%u plen=%u sleep_us=%u target=0x%llx dec=0x%llx users=%u guard_only=%u sf=%d spin=%u hop=%u rphot=%u\n",
+		"exp delay_us=%u lead_ns=%llu base=%u cbpflen=%u hot=%u mode=%u plen=%u sleep_us=%u target=0x%llx dec=0x%llx users=%u guard_only=%u sf=%d spin=%u hop=%u rphot=%u early_retry=%u\n",
 		race_delay_us, (unsigned long long)lead_ns, port_base,
 		filter_len, hot_n, hot_mode, p_payload, old_presleep_us,
 		(unsigned long long)fake_target,
 		(unsigned long long)fake_value, fake_users,
-		guard_only, sf_mode, spin_hold_us, hop_opts_len, rp_hot_n);
+		guard_only, sf_mode, spin_hold_us, hop_opts_len, rp_hot_n,
+		early_retry_us);
 	fprintf(stderr, "exp mss=%u qskew=%u prestart=%d/%u cpus(o=%d m=%d v=%d q=%d) self=%d qlisten=%d prestage=%d/%u pdata=%d spy=%d/%d/%d\n",
 		old_mss, q_skew_ns, lane_prestart, prestart_delay_us,
 		old_cpu, morph_cpu, v_cpu, q_cpu, self_lane, q_listen,

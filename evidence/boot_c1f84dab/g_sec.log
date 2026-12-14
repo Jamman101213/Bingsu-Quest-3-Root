@@ -1,0 +1,20 @@
+exp delay_us=80 lead_ns=0 base=57596 cbpflen=634 hot=620 mode=0 plen=4096 sleep_us=1000000 target=0xffffff87847dd864 dec=0x2f users=1 guard_only=0 sf=0 spin=0 hop=0 rphot=0
+exp mss=0 qskew=0 prestart=0/0 cpus(o=0 m=4 v=2 q=3) self=0 qlisten=0 prestage=0/0 pdata=0 spy=0/1/0
+T=984977195 start delay=80 lead=0 plen=4096 target=0xffffff87847dd864 dec=0x2f users=1 dry=0 buddy0=0
+GUARDS listener
+GUARDS created=1648
+T=985024189 guards created=1648 buddy0=0
+T=985031348 guards prime armed
+GUARDS prearmed
+T=985043510 guards prearmed buddy0=0
+SPRAY prepared=3696 pre=2464 post=1232
+T=985257408 spray prepared=3696 pre=2464 post=1232
+T=985265604 pre spray entered=2464 returned=0 err=0 buddy0=0
+T=985302335 pre spray settled err=0 entered=2464 returned=0 buddy0=0
+[1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=164.9 gate=0 t(m0=88.2 m1=95.2 c1=133.5 v1=135.7 done=165.2 ce=115 est_v=178.3 est_q=182.9 rmem_us=0)
+  err-wake t=167.9 poll_us=72.3 morph_end_us=72.7 ev=0x19
+T=986370591 round attempt=1 err=-11
+  post-miss ooo=1 e1=0 rmem=1344 backlog=0 e2=0
+GATE_MISS attempt=1 err=-11
+GATE none err=-11
+T=986374273 GATE none err=-11

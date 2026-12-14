@@ -1,0 +1,2 @@
+euid rc=0 GATE_DONE ok attempt=4
+sec rc=1 GATE_DONE fail attempts=8
