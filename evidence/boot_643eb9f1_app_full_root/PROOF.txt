@@ -1,0 +1,74 @@
+# Bingsu app full-root proof — boot 643eb9f1
+
+Device: Quest 3 `eureka`, serial REDACTED
+Build: `53145330037100520`
+Kernel: `5.10.252-g3da587732ff5`
+Boot: `643eb9f1-d054-4bfb-b20f-142529bd7938`
+App: HorizonX 1.1 (versionCode 6), release APK with the fixed assets below.
+
+## SELinux gate (app run 1, fresh boot started Enforcing)
+
+The app put the display to sleep, then ran `uar_exp_er` with
+`BINGSU_EARLY_RETRY=300`, 250 ms pre-sleep, 250 attempts, base port 20000.
+
+    GATE_DONE ok attempt=22
+
+Status poll from the PC saw `GATE_PROGRESS attempt=5` at 31 s and
+`GATE_PROGRESS attempt=19` at 41 s after the Root tap; the gate was done at
+attempt 22. `getenforce` -> `Permissive`.
+
+The first run then failed downstream (holder/chain were detached and libadb
+tore them down), which is the bug fixed next. No cred field was written in
+that run: `bingsu_securebits` stayed 47 and the holder Uid stayed 2000.
+
+## Holder + chain (app run 2, same Permissive boot)
+
+The app held the holder's start shell open, leaked a fresh cred, then ran the
+three-field chain in a second held shell. `bingsu_chain.sh` now writes
+`CHAIN_START` and `CHAIN_STEP` liveness lines before the first long gate.
+
+    CHAIN_START boot=643eb9f1-d054-4bfb-b20f-142529bd7938 holder=16466
+    CHAIN_STEP euid start
+    euid rc=0 GATE_DONE ok attempt=52
+    CHAIN_STEP sec start
+    sec rc=0 GATE_DONE ok attempt=45
+    CHAIN_STEP cap start
+    cap rc=0 GATE_DONE ok attempt=51
+    CHAIN_ALL_OK
+
+App log at 21:01:26–21:01:31:
+
+    [OK] Fast chain verified - euid=0 - securebits=0 - CapBnd=0xffffffff
+    [EXEC] Bingsu payload started - waiting for the Magisk session
+    [OK] Bingsu root verified - uid=0 - magiskd=9527 - SELinux Permissive
+    [OK] Bingsu backend finished - cred 0xffffff88e8fa6cc0 - slide 0x2976e00000 - holder 16466
+    [OK] Magisk manager installed - com.singularity.magisk
+    [OK] su ready - magiskd 9527 - SELinux Permissive
+    [INFO] su -c id -u -> 0
+
+Independent ADB check after the app finished:
+
+    $ su -c id
+    uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+    $ getenforce
+    Permissive
+
+`ps` shows `root 9527 1 ... magiskd`.
+
+## Honest scope
+
+On this boot the Enforcing -> Permissive gate and the downstream
+holder/chain/payload were each proven with the app, but in two consecutive
+app launches: the gate in run 1, then (because run 1 exposed the shell
+teardown bug) holder + chain + release in run 2 with SELinux already
+Permissive. The gate was not re-run on this boot. Earlier boots in
+`evidence/` prove the gate alone, and boot `c54d16fb` proves a continuous
+app flow before the 250-attempt/held-shell changes.
+
+## Assets in the installed APK
+
+    c87a27f9073c  assets/payload/bingsu_chain.sh  2536 bytes
+    ee87183a63a7  assets/payload/bingsu_gate.sh   5442 bytes
+
+Both are byte-identical (SHA-256) to `src/` and to the app asset copies.
+Version was not changed: `versionName 1.1`, `versionCode 6`.

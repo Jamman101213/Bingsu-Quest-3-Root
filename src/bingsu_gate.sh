@@ -4,6 +4,11 @@
 # budget is exhausted. All checks stay on-device, so the orchestrator does not
 # pay an ADB round trip per attempt.
 #
+# The race is markedly more reliable with the display asleep. The one-click
+# and the app both sleep it around the gate; on build 53145330037100520 the
+# SELinux gate needed 62 attempts asleep after losing 24/24 with early retry
+# disabled.
+#
 # usage: bingsu_gate.sh TARGET VALUE DTOR HOLDER_PID FIELD MAX STATUS LOG [SLEEP_US] [PORT_BASE] [PLEN] [HOT] [SPIN_US] [QSKEW_NS] [DELAY_US] [MSS] [OLDCPU]
 # FIELD: euid | securebits | capbnd | selinux | any
 TMP=/data/local/tmp
@@ -16,7 +21,7 @@ MAX="$6"
 STATUS="$7"
 LOG="$8"
 SLEEP="${9:-1000000}"
-PORT="${10:-380000}"
+PORT="${10:-20000}"
 PLEN="${11:-4096}"
 HOT="${12:-620}"
 SPIN="${13:-0}"
@@ -28,6 +33,16 @@ HLOG="$TMP/bingsu_hold.log"
 SECFILE="$TMP/bingsu_securebits"
 EXP="${BINGSU_EXP:-$TMP/uar_exp_er}"
 BOOT=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
+
+# Keep every attempt inside the 16-bit port space. A caller that asks for more
+# attempts than the base allows is clamped instead of wrapping into an
+# unrelated port (250 attempts from the chain's 34000 base would exceed 65535).
+if [ "$MAX" -gt 0 ] 2>/dev/null && [ "$PORT" -gt 0 ] 2>/dev/null; then
+	if [ $((PORT + MAX * 137)) -gt 65535 ]; then
+		MAX=$(( (65535 - PORT) / 137 ))
+		[ "$MAX" -lt 1 ] && MAX=1
+	fi
+fi
 
 : > "$STATUS"
 # Never subtract a field that is already at its target: a second subtract

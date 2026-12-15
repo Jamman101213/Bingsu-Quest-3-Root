@@ -11,11 +11,14 @@ CAP_T="$3"
 DTOR="$4"
 HOLDER="$5"
 PORT="${6:-53500}"
-MAX="${7:-16}"
+MAX="${7:-64}"
 CHAIN="$TMP/chain.status"
 BOOT=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
 
 : > "$CHAIN"
+# Liveness marker: the first gate can run for minutes before it reports, and
+# callers (the HorizonX app) must be able to tell "started" from "never ran".
+echo "CHAIN_START boot=$BOOT holder=$HOLDER" >> "$CHAIN"
 
 step() {
 	name="$1"
@@ -25,6 +28,9 @@ step() {
 	max="$5"
 	st="$TMP/g_${name}.status"
 	lg="$TMP/g_${name}.log"
+	echo "CHAIN_STEP $name start" >> "$CHAIN"
+	# The cred fields need the original 1 s pre-sleep: 250 ms (good for the
+	# SELinux state race) lost 64/64 euid attempts on build 53145330037100520.
 	"$TMP/bingsu_gate.sh" "$tgt" "$val" "$DTOR" "$HOLDER" "$field" "$max" \
 		"$st" "$lg" 1000000 "$PORT" 4096 620 150 0 80 0 0
 	rc=$?

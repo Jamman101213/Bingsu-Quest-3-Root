@@ -33,9 +33,12 @@ debugging enabled. It:
   build `53145330037100520` the SELinux gate won **0/50** attempts awake but
   **1/33** asleep; `-KeepAwake` opts out at the cost of speed;
 - pushes only the local repository assets (no pre-existing device binaries);
-- leaks the KASLR slide, wins the SELinux gate, starts the holder, and runs the
-  three-field `euid` / `securebits` / `cap_bset` chain with **250 attempts per
-  field** by default;
+- leaks the KASLR slide, wins the SELinux gate with up to **250 attempts**,
+  then starts the holder and runs the three-field `euid` / `securebits` /
+  `cap_bset` chain with the original 1 s pre-sleep (the cred races lose at
+  250 ms). The chain budget is 250 attempts per field from both the
+  one-click and the app, and `bingsu_gate.sh` clamps each step so every port
+  stays in range;
 - waits for the runtime Magisk payload and verifies `su -c id` really reports
   `uid=0`, then prints the proof.
 
@@ -80,6 +83,29 @@ euid attempt 2, securebits attempt 8, cap_bset attempt 7, `SESSION_RC=0`,
 `bingsu_hold_fast` (md5 `e96c919876b340fcf70e6c9f8a005f60`, identical to the
 HorizonX asset); `bingsu_hold_fast_alt` is an unused alternate build. The
 earlier eight-field chain remains documented below.
+
+## Timing and app notes (2026-12-14)
+
+- **SELinux gate:** `uar_exp_er`, `BINGSU_EARLY_RETRY=300`, `spin=150`,
+  250 ms pre-sleep, 250 attempts. Boot `0b9aa337` won at attempt 62 with the
+  old 1 s pre-sleep (110 s); boot `b1d51513` won at attempt 86 with 250 ms
+  (80 s); boot `643eb9f1` won at attempt 22 (app, display asleep).
+- **Cred chain:** keep `sleep_us=1000000` for `bingsu_chain.sh`. On
+  `b1d51513`, 250 ms lost 64/64 euid attempts, while 1 s is the proven
+  setting (euid 3, securebits 12 on that boot; 10/7/3 on `c54d16fb`;
+  52/45/51 on `643eb9f1` from the app).
+- **Chain liveness:** `bingsu_chain.sh` writes `CHAIN_START` and
+  `CHAIN_STEP <field> start` before each gate. Without it the app saw an
+  empty status file for the first ~100 s and killed a healthy chain.
+- **App transport:** libadb closes the shell's process group when its stream
+  closes. A detached `bingsu_gate.sh` or `bingsu_chain.sh` can be killed
+  before it writes its status file, so the app keeps the gate and chain
+  shells open and polls the status files with separate shell calls. The
+  holder is the exception: it uses `setsid` and must be started with the
+  panel awake; panel-off holder launches produced an empty holder log.
+- **Display:** asleep for the SELinux gate, then woken before the holder.
+  The cred chain runs with the panel awake because it is short and the app
+  needs its ADB stream healthy.
 
 ---
 

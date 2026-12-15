@@ -1,0 +1,6 @@
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+Permissive
+53145330037100520
+5.10.252-g3da587732ff5
+643eb9f1-d054-4bfb-b20f-142529bd7938
+root          9527     1    2330496   6696 0                   0 S magiskd
