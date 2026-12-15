@@ -25,6 +25,13 @@ debugging enabled. It:
 - selects the Quest 3 even when another ADB device is attached;
 - refuses a non-Quest 3, the wrong kernel, or a build older than
   `53145330034700520`;
+- allows only one `ROOT.bat` window at a time, and clears a gate left behind by
+  a window that was closed mid-run;
+- refuses to continue if a live holder survived an earlier attempt, because a
+  second subtract on the same cred would underflow it;
+- puts the display to sleep before the race and wakes it after success. On
+  build `53145330037100520` the SELinux gate won **0/50** attempts awake but
+  **1/33** asleep; `-KeepAwake` opts out at the cost of speed;
 - pushes only the local repository assets (no pre-existing device binaries);
 - leaks the KASLR slide, wins the SELinux gate, starts the holder, and runs the
   three-field `euid` / `securebits` / `cap_bset` chain with **250 attempts per
@@ -41,6 +48,10 @@ boot and never reboots the headset by itself. The orchestration lives in
 The 2026-12-13 full chain (eight ID fields, both cap writes, payload release,
 and `su` verification) is preserved under `evidence/boot_089fe71d/`:
 `PROOF.txt` plus the zeroing, capability, holder and Lantern session logs.
+
+The 2026-12-14 fast-path run on boot `c54d16fb` is under
+`evidence/boot_c54d16fb_full_root/`: the awake-vs-asleep SELinux probes, the
+three-field chain, the holder/Magisk session, and the final `uid=0` proof.
 
 The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed

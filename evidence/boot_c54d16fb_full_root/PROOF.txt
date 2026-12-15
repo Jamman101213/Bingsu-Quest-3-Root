@@ -1,0 +1,58 @@
+Bingsu full root - boot c54d16fb-e934-4697-ad7e-57d9b0e0fad3
+================================================================
+Date: 2026-12-14 (local)
+Device: Meta Quest 3 (eureka), serial REDACTED
+Kernel: 5.10.252-g3da587732ff5
+Build:  53145330037100520
+SELinux at start: Enforcing
+SELinux at release: Permissive
+
+Why the display is slept
+------------------------
+The same slide, binaries and gate parameters were used awake and asleep:
+
+  awake   : bingsu_gate.sh selinux, 50 attempts -> GATE_DONE fail, 95.1 s
+            (probe.status)
+  asleep  : bingsu_gate.sh selinux, 50 attempts -> GATE_DONE ok attempt=33,
+            57.1 s (probe2.status, probe2.log)
+
+Fifty consecutive awake attempts produced no SURVIVED at all. The first asleep
+run won at attempt 33. The one-click script now sleeps the display before the
+race by default and wakes it again afterwards. -KeepAwake opts out.
+
+Full run (oneclick_run.log)
+---------------------------
+The sleep probe above had already left this boot Permissive, so the one-click
+skipped the SELinux gate and went straight to the holder:
+
+  holder pid=3293 cred=0xffffff88a73d5480
+  euid=0xffffff88a73d5494 securebits=0xffffff88a73d54a4 cap_bset=0xffffff88a73d54c0
+
+  euid       GATE_DONE ok attempt=10
+  securebits GATE_DONE ok attempt=7
+  cap_bset   GATE_DONE ok attempt=3
+  CHAIN_ALL_OK
+  All three fields verified on-device; releasing through asuid 0.
+
+Proof
+-----
+  $ su -c id
+  uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+  $ pidof magiskd
+  20584
+  $ getenforce
+  Permissive
+  $ cat /proc/sys/kernel/random/boot_id
+  c54d16fb-e934-4697-ad7e-57d9b0e0fad3
+
+No partition was formatted, flashed, remounted or written. The Magisk payload
+is runtime-only and lives under /data/local/tmp.
+
+Files
+-----
+  probe.status / probe2.status / probe2.log  awake vs asleep SELinux probes
+  oneclick_run.log                          full successful run
+  chain.status, g_euid.status,
+  g_sec.status, g_cap.status                per-field gate proof
+  bingsu_hold.log, session.log              holder and Magisk session
+  root_proof.txt                            raw id/su/magiskd/getenforce/boot

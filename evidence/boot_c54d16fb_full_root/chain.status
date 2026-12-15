@@ -1,0 +1,4 @@
+euid rc=0 GATE_DONE ok attempt=10
+sec rc=0 GATE_DONE ok attempt=7
+cap rc=0 GATE_DONE ok attempt=3
+CHAIN_ALL_OK

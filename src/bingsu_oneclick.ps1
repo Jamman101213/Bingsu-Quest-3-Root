@@ -9,6 +9,9 @@
   the runtime-only Magisk payload to answer `su`.
 
   Every gate retries on-device. The default budget is 250 attempts per field.
+  The display is put to sleep before the race: on build 53145330037100520 the
+  SELinux gate won 0/50 attempts awake but 1/33 asleep. The script wakes the
+  display again after the run unless it was already asleep.
   No partition is formatted, flashed, remounted or written.
 
 .PARAMETER Serial
@@ -16,6 +19,9 @@
 
 .PARAMETER Attempts
   Attempts per gate field. Default 250.
+
+.PARAMETER KeepAwake
+  Leave the display on. Race attempts are much slower and less reliable.
 
 .PARAMETER PayloadDir
   Directory containing session.sh, singularity-Magisk.apk and the other
@@ -26,11 +32,25 @@ param(
     [string]$Serial = $env:ANDROID_SERIAL,
     [ValidateRange(1, 1000)]
     [int]$Attempts = 250,
+    [switch]$KeepAwake,
     [string]$PayloadDir
 )
 
 $ErrorActionPreference = 'Stop'
+# A second ROOT.bat window must never start a second race: two gates fighting
+# over the same sockets and status file is the one reliable way to get zero
+# wins. The OS releases this handle if the process is closed or killed.
+$lockPath = Join-Path $env:TEMP 'horizonx-bingsu-oneclick.lock'
+try {
+    $script:RunLock = [IO.File]::Open(
+        $lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None
+    )
+} catch {
+    Write-Host 'Another ROOT.bat run is already active. Close it before retrying.' -ForegroundColor Yellow
+    exit 1
+}
 $touched = $false
+$sleptByUs = $false
 
 $Repo = Split-Path -Parent $PSScriptRoot
 $Tmp = '/data/local/tmp'
@@ -89,8 +109,14 @@ function Invoke-Adb {
     $full = @()
     if ($Serial) { $full += @('-s', $Serial) }
     $full += $Arguments
-    $output = & $Adb @full 2>&1
-    $code = $LASTEXITCODE
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & $Adb @full 2>&1
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previous
+    }
     $text = ($output | ForEach-Object { "$_" }) -join "`n"
     if ($code -ne 0 -and -not $AllowFailure) {
         throw "adb $($Arguments -join ' ') failed (rc=$code): $text"
@@ -116,6 +142,46 @@ function Push-File([string]$Local, [string]$Remote) {
 
 function Hex([uint64]$Value) {
     return ('0x{0:x}' -f $Value)
+}
+
+function Get-Wakefulness {
+    $text = ShSoft 'dumpsys power | grep -m1 mWakefulness='
+    if ($text -match 'mWakefulness=([A-Za-z]+)') { return $Matches[1] }
+    return ''
+}
+
+function Sleep-Headset {
+    $state = Get-Wakefulness
+    if ($state -eq 'Asleep') {
+        Write-Host '  The display is already asleep.'
+        return $false
+    }
+    Write-Step 'Putting the display to sleep for the race'
+    ShSoft 'input keyevent 223' | Out-Null
+    for ($i = 0; $i -lt 10; $i++) {
+        Start-Sleep -Seconds 1
+        if ((Get-Wakefulness) -eq 'Asleep') { break }
+    }
+    if ((Get-Wakefulness) -ne 'Asleep') {
+        # KEYCODE_POWER toggles; only reach here when 223 left it awake.
+        ShSoft 'input keyevent 26' | Out-Null
+        Start-Sleep -Seconds 2
+    }
+    if ((Get-Wakefulness) -eq 'Asleep') {
+        Write-Host '  Display off. The race is much more reliable asleep.' -ForegroundColor Green
+        return $true
+    }
+    Write-Host '  WARNING: could not confirm sleep; continuing awake (much slower).' -ForegroundColor Yellow
+    return $false
+}
+
+function Wake-Headset {
+    if ((Get-Wakefulness) -eq 'Awake') { return }
+    ShSoft 'input keyevent 224' | Out-Null
+    Start-Sleep -Seconds 1
+    if ((Get-Wakefulness) -ne 'Awake') {
+        ShSoft 'input keyevent 26' | Out-Null
+    }
 }
 
 try {
@@ -153,6 +219,20 @@ try {
         Write-Host 'Root is already active on this boot. Nothing to do.' -ForegroundColor Green
         Write-Host ($suId -split "`n" | Select-Object -First 1)
         exit 0
+    }
+
+    # A gate left behind by a closed window keeps racing and starves the new
+    # run. Stop gates and their one-shot exploit children, but never touch a
+    # live holder: a holder with a partially written cred must be rebooted.
+    $staleGate = ShSoft 'ps -A | grep bingsu_gate.sh'
+    if ($staleGate) {
+        Write-Host '  stopping an earlier Bingsu gate left by a closed window'
+        ShSoft 'pkill -f bingsu_gate.sh; pkill -x uar_exp_er; pkill -x timeout' | Out-Null
+        Start-Sleep -Seconds 1
+    }
+    $liveHolder = ShSoft 'ps -A | grep bingsu_hold_fast'
+    if ($liveHolder) {
+        throw 'A Bingsu holder from an earlier run is still alive. Reboot before retrying so a credential field is never subtracted twice.'
     }
 
     if (-not $PayloadDir) {
@@ -213,6 +293,12 @@ try {
     $dtor = $StaticStub15 + $slide
     Write-Host "  x28=$(Hex $x28) slide=$(Hex $slide)"
     Write-Host "  selinux=$(Hex $selinux) dtor=$(Hex $dtor)"
+
+    if ($KeepAwake) {
+        Write-Host '  -KeepAwake set: the race may need many more attempts.' -ForegroundColor Yellow
+    } else {
+        $sleptByUs = Sleep-Headset
+    }
 
     $enforce = Sh 'getenforce'
     $touched = $true
@@ -323,10 +409,15 @@ try {
     Write-Host "  magiskd=$magisk selinux=$enforce boot=$finalBoot"
     if ($suId -notmatch 'uid=0') { throw "su did not answer as uid 0: $suId" }
     if (-not $magisk) { throw 'su answered as uid 0 but magiskd is not running.' }
+    if ($sleptByUs) {
+        Wake-Headset
+        Write-Host '  Display woken.'
+    }
     Write-Host ''
     Write-Host 'SUCCESS: real uid=0 on the running boot. No partition was written.' -ForegroundColor Green
     exit 0
 } catch {
+    if ($sleptByUs) { Wake-Headset }
     Write-Host ''
     Write-Host "FAILED: $($_.Exception.Message)" -ForegroundColor Red
     if ($touched) {
