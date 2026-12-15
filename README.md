@@ -17,6 +17,27 @@
 This repository contains the exact harness source and the supporting probes that
 produced the proof. No partition was written; the whole chain is runtime-only.
 
+## One-click root (Windows)
+
+Double-click **`ROOT.bat`** with the Quest 3 connected over USB and Wireless
+debugging enabled. It:
+
+- selects the Quest 3 even when another ADB device is attached;
+- refuses a non-Quest 3, the wrong kernel, or a build older than
+  `53145330034700520`;
+- pushes only the local repository assets (no pre-existing device binaries);
+- leaks the KASLR slide, wins the SELinux gate, starts the holder, and runs the
+  three-field `euid` / `securebits` / `cap_bset` chain with **250 attempts per
+  field** by default;
+- waits for the runtime Magisk payload and verifies `su -c id` really reports
+  `uid=0`, then prints the proof.
+
+Pass a serial as the first argument if needed (`ROOT.bat REDACTED`) or use
+`-Attempts N` to change the retry budget. The script stops on an already-rooted
+boot and never reboots the headset by itself. The orchestration lives in
+`src/bingsu_oneclick.ps1`; the retry loops stay on-device in `bingsu_gate.sh` and
+`bingsu_chain.sh`.
+
 The 2026-12-13 full chain (eight ID fields, both cap writes, payload release,
 and `su` verification) is preserved under `evidence/boot_089fe71d/`:
 `PROOF.txt` plus the zeroing, capability, holder and Lantern session logs.
@@ -28,7 +49,7 @@ to turn the race into a controlled 32-bit kernel decrement, then into UID 0.
 ## Fast path (2026-12-14, boot `44eac3d4`)
 
 Boot `44eac3d4-d9d1-47b4-ad09-a3359150fd0c` proved the reduced chain shipped
-in HorizonX 1.2:
+in the HorizonX Bingsu backend:
 
 - **Three writes only:** `euid` (`cred+0x14`, `2000 -> 0`), `securebits`
   (`cred+0x24`, `47 -> 0`) and `cap_bset` (`cred+0x40`, `0xc0 ->
