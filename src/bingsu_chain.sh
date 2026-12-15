@@ -25,7 +25,7 @@ step() {
 	st="$TMP/g_${name}.status"
 	lg="$TMP/g_${name}.log"
 	"$TMP/bingsu_gate.sh" "$tgt" "$val" "$DTOR" "$HOLDER" "$field" "$max" \
-		"$st" "$lg" 1000000 "$PORT" 4096 620 0 0 80 0 0
+		"$st" "$lg" 1000000 "$PORT" 4096 620 150 0 80 0 0
 	rc=$?
 	s=$(cat "$st" 2>/dev/null)
 	echo "$name rc=$rc $s" >> "$CHAIN"
@@ -43,12 +43,26 @@ if [ ! -d "/proc/$HOLDER" ]; then
 	echo "ABORT holder-gone" >> "$CHAIN"
 	exit 2
 fi
+if [ "$(getenforce 2>/dev/null)" != "Permissive" ]; then
+	echo "ABORT selinux-enforcing" >> "$CHAIN"
+	exit 4
+fi
 
-step euid "$EUID_T" 2000 euid 8 || exit 1
+step euid "$EUID_T" 2000 euid 16 || exit 1
 PORT=$((PORT + 2000))
-step sec "$SEC_T" 47 securebits 8 || exit 1
+step sec "$SEC_T" 47 securebits 16 || exit 1
 PORT=$((PORT + 2000))
-step cap "$CAP_T" 193 capbnd 8 || exit 1
+step cap "$CAP_T" 193 capbnd 16 || exit 1
+
+# Re-read all three fields immediately before releasing: the holder execs
+# exactly once, so a partially written cred must never get the marker.
+u=$(sed -n 's/^Uid:[[:space:]]*\([0-9]*\)[[:space:]]*\([0-9]*\).*/\2/p' "/proc/$HOLDER/status" 2>/dev/null)
+b=$(sed -n 's/^CapBnd:[[:space:]]*\([0-9a-fA-F]*\).*/\1/p' "/proc/$HOLDER/status" 2>/dev/null)
+if [ "$u" != "0" ] || [ "$(cat "$TMP/bingsu_securebits" 2>/dev/null)" != "0" ] || \
+   { [ "$b" != "00000000ffffffff" ] && [ "$b" != "ffffffff" ]; }; then
+	echo "ABORT final-verify euid=$u capbnd=$b" >> "$CHAIN"
+	exit 5
+fi
 
 # All three fields verified: let the holder release through asuid 0.
 touch "$TMP/bingsu_go"

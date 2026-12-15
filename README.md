@@ -25,6 +25,30 @@ The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed
 to turn the race into a controlled 32-bit kernel decrement, then into UID 0.
 
+## Fast path (2026-12-14, boot `44eac3d4`)
+
+Boot `44eac3d4-d9d1-47b4-ad09-a3359150fd0c` proved the reduced chain shipped
+in HorizonX 1.2:
+
+- **Three writes only:** `euid` (`cred+0x14`, `2000 -> 0`), `securebits`
+  (`cred+0x24`, `47 -> 0`) and `cap_bset` (`cred+0x40`, `0xc0 ->
+  0xffffffff` via subtract `0xc1`). Real/saved IDs stay at 2000; the holder
+  releases through `asuid 0`, which normalizes the IDs and capability sets.
+- **`spin=150` at the morph.** A spinner on CPU0 delays the old thread's
+  `tcp_check_req` past q's SYN, so the cloned request is forgotten and the
+  P skb is purged (`rmem=0`). With `BINGSU_EARLY_RETRY=300`, euid,
+  securebits and cap_bset each landed within 8 attempts on this boot.
+- **On-device loop.** `bingsu_gate.sh` retries and verifies each field
+  locally; `bingsu_chain.sh` runs the three gates in order and re-reads all
+  three before touching the marker.
+
+Proof and logs: `evidence/boot_44eac3d4_full_root/` (fresh holder 6748,
+euid attempt 2, securebits attempt 8, cap_bset attempt 7, `SESSION_RC=0`,
+`su -c id` -> `uid=0(root) ... u:r:magisk:s0`). The proven holder blob is
+`bingsu_hold_fast` (md5 `e96c919876b340fcf70e6c9f8a005f60`, identical to the
+HorizonX asset); `bingsu_hold_fast_alt` is an unused alternate build. The
+earlier eight-field chain remains documented below.
+
 ---
 
 ## 1. The chain

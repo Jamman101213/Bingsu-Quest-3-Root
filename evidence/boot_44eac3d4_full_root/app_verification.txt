@@ -1,0 +1,42 @@
+HorizonX 1.2 app-side verification - boot 44eac3d4
+=================================================
+
+Date:      2026-12-14 ~18:06 PST
+Device:    Meta Quest 3, serial REDACTED
+Boot ID:   44eac3d4-d9d1-47b4-ad09-a3359150fd0c
+APK:       app-release.apk, versionCode 7, versionName 1.2
+Install:   adb install -r (in-place upgrade from 1.1, same package/key)
+
+Root screen (uiautomator dump, app_root_screen.xml)
+---------------------------------------------------
+Header:        Root / ROOTED / ADB
+Device:        Quest 3 (eureka)
+State:         Rooted
+Detail:        uid 0 - magiskd 12835 - Permissive
+Actions:       Open Magisk, Run again
+App update:    Installed V1.2 (ahead of GitHub latest V1.0.0.4)
+Bottom tabs:   Root, Mods, Tools, Apps
+
+Screenshot: app_root_screen.jpg (captured in the headset)
+
+Logcat (tag RootbeerRoot)
+-------------------------
+12-14 18:06:50.528 14873 14873 I RootbeerRoot: [OK] Magisk manager installed - com.singularity.magisk
+12-14 18:06:50.528 14873 14873 I RootbeerRoot: [OK] Root is already active for this boot - magiskd 12835 - Permissive
+
+Device shell cross-check
+------------------------
+$ su -c id
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+$ pidof magiskd
+12835
+
+Notes
+-----
+The app probes root before running the exploit (RootSession.execute). On this
+boot the probe found the live Bingsu/Magisk root and returned "Root is already
+active", so no second chain was run. The 1.2 fast-path configuration is
+embedded in the APK (verified: bingsu_chain.sh step lines use spin=150 and 16
+attempts per field; dex contains "4096 620 150 0 80 0 0"; SELinux stage uses
+24 attempts). A fresh-boot tap-to-root timing was therefore not measured on
+this already-rooted boot and remains for the next boot.

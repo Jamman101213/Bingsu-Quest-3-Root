@@ -1,0 +1,25 @@
+start 2026-12-13T23:17:08.4123123-08:00
+boot 44eac3d4-d9d1-47b4-ad09-a3359150fd0c
+try 1 base=61200 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=1 send_us=228.9 gate=0 t(m0=86.4 m1=125.6 c1=189.2 v1=225.8 done=229.1 ce=115 est_v=195.4 est_q=227.1 rmem_us=0 retry=0)
+try 2 base=61201 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=167.0 gate=0 t(m0=87.7 m1=94.2 c1=131.1 v1=133.2 done=167.3 ce=115 est_v=178.1 est_q=181.9 rmem_us=0 retry=0)
+try 3 base=61202 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=158.2 gate=0 t(m0=87.7 m1=94.3 c1=132.1 v1=134.4 done=158.4 ce=115 est_v=177.2 est_q=180.9 rmem_us=0 retry=0)
+try 4 base=61203 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=165.2 gate=0 t(m0=87.8 m1=94.2 c1=176.6 v1=212.4 done=165.4 ce=115 est_v=181.4 est_q=213.5 rmem_us=0 retry=0)
+try 5 base=61204 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=169.1 gate=0 t(m0=87.7 m1=94.6 c1=130.8 v1=133.1 done=169.2 ce=115 est_v=178.6 est_q=182.4 rmem_us=0 retry=0)
+mid policy0=691200
+2054400
+691200
+policy2=691200
+2361600
+1920000
+try 6 base=61205 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=166.0 gate=0 t(m0=88.2 m1=95.1 c1=132.7 v1=134.8 done=166.1 ce=115 est_v=179.3 est_q=183.4 rmem_us=0 retry=0)
+try 7 base=61206 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=213.6 gate=0 t(m0=87.0 m1=125.8 c1=188.2 v1=223.9 done=213.9 ce=115 est_v=193.4 est_q=224.9 rmem_us=0 retry=0)
+try 8 base=61207 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=167.7 gate=0 t(m0=87.4 m1=94.0 c1=174.3 v1=209.7 done=168.0 ce=115 est_v=178.6 est_q=210.8 rmem_us=0 retry=0)
+try 9 base=61208 : [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=0 send_us=189.4 gate=0 t(m0=87.0 m1=127.3 c1=188.6 v1=224.3 done=189.6 ce=115 est_v=193.8 est_q=225.4 rmem_us=0 retry=0)
+try 10 base=61209 : [1] ooo=1 after=1 rmem=0 backlog=0 vl=0 ql=0 l=1 v=1 inflight=1 send_us=302.6 gate=1 t(m0=86.5 m1=93.3 c1=130.8 v1=133.0 done=302.8 ce=115 est_v=174.1 est_q=178.7 rmem_us=1 retry=0)
+end hit=True getenforce=Permissive policy0=691200
+2054400
+691200
+policy2=691200
+2361600
+960000 mWakefulness=Asleep
+  mWakefulnessChanging=false 2026-12-13T23:17:30.2876277-08:00

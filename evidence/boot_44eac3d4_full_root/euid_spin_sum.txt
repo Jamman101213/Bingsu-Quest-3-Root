@@ -1,0 +1,5 @@
+spin=100 -> GATE_DONE fail attempts=8
+  [1] ooo=1 after=1 rmem=1344 backlog=0 vl=0 ql=0 l=1 v=1 inflight=1 send_us=362.6 gate=0 t(m0=88.4 m1=94.9 c1=188.8 v1=225.4 done=362.8 ce=115 est_v=194.9 est_q=226.7 rmem_us=0 retry=0)
+spin=150 -> GATE_DONE ok attempt=2
+  [1] ooo=1 after=1 rmem=0 backlog=0 vl=0 ql=0 l=1 v=1 inflight=1 send_us=553.9 gate=1 t(m0=88.8 m1=96.0 c1=181.2 v1=220.0 done=554.0 ce=115 est_v=187.2 est_q=221.1 rmem_us=1 retry=0)
+EUID0 spin=150
