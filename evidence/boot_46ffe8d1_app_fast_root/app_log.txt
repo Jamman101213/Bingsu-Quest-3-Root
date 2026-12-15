@@ -1,0 +1,15 @@
+12-14 21:34:40.069 I/RootbeerRoot( 6648): [OK] SELinux GåÆ Permissive -+ GATE_DONE ok attempt=20
+12-14 21:34:41.121 I/RootbeerRoot( 6648): [OK] Bingsu cred=0xffffff87842139c0 pid=23410 -+ uid=2000/2000/2000/2000 gid=2000/2000/2000/2000
+12-14 21:34:41.175 I/RootbeerRoot( 6648): [INFO] CHAIN euid=0xffffff87842139d4 securebits=0xffffff87842139e4 cap_bset=0xffffff8784213a00 dtor=0xffffffe4552400c0 holder=23410
+12-14 21:35:03.465 I/RootbeerRoot( 6648): [OK] Fast chain verified -+ euid=0 -+ securebits=0 -+ CapBnd=0xffffffff -+ CHAIN_START boot=46ffe8d1-f465-413a-b785-2da9da00d6ee holder=23410
+12-14 21:35:03.465 I/RootbeerRoot( 6648): CHAIN_STEP euid start
+12-14 21:35:03.465 I/RootbeerRoot( 6648): euid rc=0 GATE_DONE ok attempt=3
+12-14 21:35:03.465 I/RootbeerRoot( 6648): CHAIN_STEP cap start
+12-14 21:35:03.465 I/RootbeerRoot( 6648): cap rc=0 GATE_DONE ok attempt=1
+12-14 21:35:05.533 I/RootbeerRoot( 6648): [EXEC] Bingsu payload started -+ waiting for the Magisk session
+12-14 21:35:07.695 I/RootbeerRoot( 6648): [OK] Bingsu root verified -+ uid=0 -+ magiskd=28177 -+ SELinux Permissive
+12-14 21:35:08.785 I/RootbeerRoot( 6648): [OK] Bingsu backend finished -+ cred 0xffffff87842139c0 -+ slide 0x244be00000 -+ holder 23410
+12-14 21:35:09.016 I/RootbeerRoot( 6648): [OK] Magisk manager installed -+ com.singularity.magisk
+12-14 21:35:09.016 I/RootbeerRoot( 6648): [OK] su ready -+ magiskd 28177 -+ SELinux Permissive
+12-14 21:35:09.016 I/RootbeerRoot( 6648): [INFO] su -c id -u -> 0
+12-14 21:35:09.135 I/RootbeerRoot( 6648): [EXEC] Opening Magisk

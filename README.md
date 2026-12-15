@@ -99,13 +99,15 @@ earlier eight-field chain remains documented below.
   empty status file for the first ~100 s and killed a healthy chain.
 - **App transport:** libadb closes the shell's process group when its stream
   closes. A detached `bingsu_gate.sh` or `bingsu_chain.sh` can be killed
-  before it writes its status file, so the app keeps the gate and chain
-  shells open and polls the status files with separate shell calls. The
-  holder is the exception: it uses `setsid` and must be started with the
-  panel awake; panel-off holder launches produced an empty holder log.
-- **Display:** asleep for the SELinux gate, then woken before the holder.
-  The cred chain runs with the panel awake because it is short and the app
-  needs its ADB stream healthy.
+  before it writes its status file, so the app keeps the gate, holder and
+  chain shells open and polls the status files with separate shell calls.
+- **Display:** asleep from the SELinux gate through the holder, the cred
+  chain and the Magisk payload; the app wakes it only after `release()`
+  verifies root. Boot `46ffe8d1` (one continuous app run): gate attempt 20,
+  euid 3, securebits 5, cap_bset 1, `CHAIN_ALL_OK` 59 s after the tap and
+  `su -c id` = `uid=0` at 67 s. The same app chain awake on `643eb9f1`
+  needed 52/45/51 (about five minutes), so sleeping the panel through the
+  cred races is the main speed win.
 
 ---
 

@@ -1,0 +1,63 @@
+# Bingsu app fast full-root proof — boot 46ffe8d1
+
+Device: Quest 3 `eureka`, serial REDACTED
+Build: `53145330037100520`
+Kernel: `5.10.252-g3da587732ff5`
+Boot: `46ffe8d1-f465-413a-b785-2da9da00d6ee`
+App: HorizonX 1.1 (versionCode 6), release APK with the asleep-through-chain fix.
+
+This run is one continuous app flow on a fresh Enforcing boot. It does not
+reuse the earlier boot's Permissive state or cred.
+
+## Timeline (PC stopwatch, Root tap = 0 s)
+
+    12 s   GATE_PROGRESS attempt=4   (Enforcing)
+    24 s   GATE_PROGRESS attempt=17  (Enforcing)
+    36 s   GATE_DONE ok attempt=20 -> getenforce Permissive
+           holder 23410 leaked BINGSU_CRED=0xffffff87842139c0
+    47 s   euid rc=0 attempt=3, sec rc=0 attempt=5, cap start
+    59 s   cap rc=0 attempt=1, CHAIN_ALL_OK
+    67 s   su -c id -> uid=0(root), magiskd 28177
+
+The display was put to sleep before the SELinux gate and stayed asleep
+through the holder, the three-field chain and the Magisk payload. The app
+woke it only after `release()` verified root.
+
+## On-device status
+
+    GATE_DONE ok attempt=20
+
+    CHAIN_START boot=46ffe8d1-f465-413a-b785-2da9da00d6ee holder=23410
+    CHAIN_STEP euid start
+    euid rc=0 GATE_DONE ok attempt=3
+    CHAIN_STEP sec start
+    sec rc=0 GATE_DONE ok attempt=5
+    CHAIN_STEP cap start
+    cap rc=0 GATE_DONE ok attempt=1
+    CHAIN_ALL_OK
+
+## Independent ADB check
+
+    $ su -c id
+    uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+    $ getenforce
+    Permissive
+    $ ps -A | grep magiskd
+    root  28177  1  ...  magiskd
+
+App log:
+
+    [OK] Bingsu root verified - uid=0 - magiskd=28177 - SELinux Permissive
+    [OK] Bingsu backend finished - cred 0xffffff87842139c0 - slide 0x244be00000 - holder 23410
+    [OK] su ready - magiskd 28177 - SELinux Permissive
+    [INFO] su -c id -u -> 0
+
+## Why it is faster
+
+The same app build with the panel kept awake for the holder/chain ran euid
+52, securebits 45, cap_bset 51 on boot `643eb9f1` — about five minutes of
+races. With the panel asleep the same chain hit 3/5/1, about 25 s. Display
+sleep lowers competing cred activity, and the held holder/chain shells make
+panel-off execution safe.
+
+No partition was written. Runtime only, same as the other proofs.
