@@ -1,0 +1,15 @@
+﻿device=Quest 3 serial=REDACTED boot=164d2ebe-6b80-4045-af04-31ceb69d50b7
+su_before=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+app=versionCode=7 minSdk=30 targetSdk=34     versionName=1.1.1
+manager_before=codePath=/data/app/~~d06BaJLvCG_ESt634Uw8rQ==/com.singularity.magisk-7ek8hOnjneV3GqZvGRJRdw==     versionCode=30700 minSdk=23 targetSdk=36     versionName=1db2ceaf
+uninstall=Success
+stub_install=Success
+stub=codePath=/data/app/~~y4LstHQrxoSxdCtOBJHp1g==/com.singularity.magisk-e8GLjPPWVIdMNGgqGTnGNQ==     versionCode=1 minSdk=23 targetSdk=36     versionName=1.0
+launch=Starting: Intent { cmp=com.jamman.horizonx/.MainActivity }
+repaired=True at=14:39:57
+manager_after=codePath=/data/app/~~vhQkHQ0JBDalAEc2TUuCgQ==/com.singularity.magisk-AUDoN7G3gHNwVyWRcCAOQA==     versionCode=30700 minSdk=23 targetSdk=36     versionName=1db2ceaf
+su_after=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+getenforce=Enforcing
+power=mWakefulness=Awake
+path=package:/data/app/~~vhQkHQ0JBDalAEc2TUuCgQ==/com.singularity.magisk-AUDoN7G3gHNwVyWRcCAOQA==/base.apk
+activity=topResumedActivity=ActivityRecord{b5e8dd3 u0 com.jamman.horizonx/.MainActivity t14861}       topResumedActivity=ActivityRecord{c36cdd8 u0 com.oculus.vrshell/.FocusPlaceholderActivity t14857}       topResumedActivity=ActivityRecord{53726ad u0 com.oculus.vrshell/.HomeActivity t14811}       topResumedActivity=ActivityRecord{2a7123 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity  t14821}

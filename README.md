@@ -65,6 +65,12 @@ attempt 8 and `cap_bset` on attempt 7 with the proven 1 s pre-sleep. The
 payload reported `ROOTBEER_RESULT=1` and `manager=com.singularity.magisk`;
 `su -c id` returned `uid=0(root) ... u:r:magisk:s0`.
 
+The HorizonX 1.1.1 automatic manager repair on boot `164d2ebe` is under
+`evidence/boot_164d2ebe_stub_repair/`: with Magisk's 82 KB hide-mode stub
+(`com.singularity.magisk` `versionCode` 1) installed, launching HorizonX
+`versionCode` 7 replaced it with the bundled full manager (`versionCode`
+30700) while `su -c id` stayed `uid=0` and SELinux stayed Enforcing.
+
 The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed
 to turn the race into a controlled 32-bit kernel decrement, then into UID 0.

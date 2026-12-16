@@ -1,0 +1,3 @@
+﻿codePath=/data/app/~~d06BaJLvCG_ESt634Uw8rQ==/com.singularity.magisk-7ek8hOnjneV3GqZvGRJRdw==
+    versionCode=30700 minSdk=23 targetSdk=36
+    versionName=1db2ceaf

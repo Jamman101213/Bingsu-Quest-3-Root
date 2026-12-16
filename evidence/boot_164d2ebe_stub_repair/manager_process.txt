@@ -1,0 +1,3 @@
+﻿root         22667     1    2433328   4176 0                   0 S magiskd
+u0_a218      26931 24342    6207568  85256 0                   0 S com.singularity.magisk
+root         27022 26993    5160736 138740 0                   0 S com.singularity.magisk:root:0

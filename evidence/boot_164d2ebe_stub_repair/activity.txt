@@ -1,0 +1,5 @@
+﻿topResumedActivity=ActivityRecord{b5e8dd3 u0 com.jamman.horizonx/.MainActivity t14861}
+      topResumedActivity=ActivityRecord{c36cdd8 u0 com.oculus.vrshell/.FocusPlaceholderActivity t14857}
+      topResumedActivity=ActivityRecord{53726ad u0 com.oculus.vrshell/.HomeActivity t14811}
+      topResumedActivity=ActivityRecord{2a7123 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity 
+t14821}

@@ -1,0 +1,3 @@
+﻿model=Quest 3
+serial=REDACTED
+boot=164d2ebe-6b80-4045-af04-31ceb69d50b7

@@ -1,0 +1,45 @@
+﻿
+12-16 14:39:53.320 23229 23229 I stub_zygote: forwarding request 18
+12-16 14:39:53.320 23229 23229 I stub_zygote: --runtime-args
+12-16 14:39:53.320 23229 23229 I stub_zygote: --setu[..] to partition, index=1, pid=24342, socket=zygote
+12-16 14:39:53.329 23336 23513 D CoreBackPreview: Window{dc8ba3c u0 Splash Screen com.jamman.horizonx}: Setting back 
+callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d30911a, mPriority=0, 
+mIsAnimationCallback=false}
+12-16 14:39:53.329 23229 23229 I stub_zygote: zygote partition wrote back 1 bytes, index=1, pid=24342
+12-16 14:39:53.329 23229 23229 I stub_zygote: zygote partition wrote back 1 bytes, index=1, pid=24342
+12-16 14:39:53.329 23229 23229 I stub_zygote: zygote partition wrote back 1 bytes, index=1, pid=24342
+12-16 14:39:53.329 23229 23229 I stub_zygote: zygote partition wrote back 1 bytes, index=1, pid=24342
+12-16 14:39:53.330 23229 23229 I stub_zygote: zygote partition wrote back 1 bytes, index=1, pid=24342
+12-16 14:39:53.502 23336 24803 D CoreBackPreview: Window{9b98a82 u0 
+com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4b90aad, mPriority=0, 
+mIsAnimationCallback=false}
+12-16 14:39:53.936 23336 30854 D CoreBackPreview: Window{f19989 u0 
+com.jamman.horizonx/com.jamman.horizonx.MainActivity}: Setting back callback 
+OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8d14545, mPriority=0, 
+mIsAnimationCallback=false}
+12-16 14:39:54.220 23336 23544 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 26638, 
+uid: 10211, userId: 0, windowContainerToken: 211006618, windowToken: android.view.IWindow$Stub$Proxy@50701cb, 
+windowId: com.android.server.wm.WindowState$WindowId@489cda8, displayId: 0, windowType: 1, activity: 
+RunningActivityInfo { rootTask: 14860, uid: 10211, pid: 26638, userId: 0, activity: com.jamman.horizonx.MainActivity, 
+rootActivityPkg: com.jamman.horizonx, rootActivityUserId: 0, windowId: 
+com.android.server.wm.WindowState$WindowId@489cda8, state: ACTIVITY_STATE_VISIBLE}}, from 
+android.view.IWindow$Stub$Proxy@92e1c4d
+12-16 14:39:54.621 23229 23229 I stub_zygote: forwarding request 16
+12-16 14:39:54.621 23229 23229 I stub_zygote: --runtime-args
+12-16 14:39:54.621 23229 23229 I stub_zygote: --setu[..] to partition, index=1, pid=24342, socket=zygote
+12-16 14:39:54.643 23229 23229 I stub_zygote: zygote partition wrote back 1 bytes, index=1, pid=24342
+12-16 14:39:54.644 23229 23229 I stub_zygote: zygote partition wrote back 4 bytes, index=1, pid=24342
+12-16 14:39:54.905 26638 26638 I RootbeerRoot: [WARN] Magisk manager v1 is Magisk's stub, not the full manager; 
+installing the bundled v30700
+12-16 14:39:59.238 23336 23395 E ArtService: 	at com.android.server.art.IArtd$Stub$Proxy.dexopt(IArtd.java:791)
+12-16 14:39:59.275 23229 23229 I stub_zygote: forwarding request 17
+12-16 14:39:59.275 23229 23229 I stub_zygote: --runtime-args
+12-16 14:39:59.275 23229 23229 I stub_zygote: --setu[..] to partition, index=1, pid=24342, socket=zygote
+12-16 14:39:59.321 23229 23229 I stub_zygote: zygote partition wrote back 5 bytes, index=1, pid=24342
+12-16 14:39:59.382 26638 26638 I RootbeerRoot: [OK] Magisk manager installed ┬╖ com.singularity.magisk v30700
+12-16 14:39:59.383 26638 26638 I RootbeerRoot: [OK] Root is already active for this boot ┬╖ magiskd 22667 26698 26702 
+26716 26720 ┬╖ Enforcing
+
+
+
