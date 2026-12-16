@@ -29,10 +29,12 @@ step() {
 	st="$TMP/g_${name}.status"
 	lg="$TMP/g_${name}.log"
 	echo "CHAIN_STEP $name start" >> "$CHAIN"
-	# The cred fields need the original 1 s pre-sleep: 250 ms (good for the
-	# SELinux state race) lost 64/64 euid attempts on build 53145330037100520.
+	# Only the EUID step uses a 50 ms pre-sleep to cut ~0.95 s of dead time
+	# per attempt; securebits and cap_bset keep the proven 1 s pre-sleep.
+	sleep_us=1000000
+	[ "$name" = "euid" ] && sleep_us=50000
 	"$TMP/bingsu_gate.sh" "$tgt" "$val" "$DTOR" "$HOLDER" "$field" "$max" \
-		"$st" "$lg" 1000000 "$PORT" 4096 620 150 0 80 0 0
+		"$st" "$lg" "$sleep_us" "$PORT" 4096 620 150 0 80 0 0
 	rc=$?
 	s=$(cat "$st" 2>/dev/null)
 	echo "$name rc=$rc $s" >> "$CHAIN"

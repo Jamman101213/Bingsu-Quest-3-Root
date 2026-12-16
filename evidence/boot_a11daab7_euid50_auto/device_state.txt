@@ -1,0 +1,9 @@
+boot=a11daab7-f23a-4dc9-b472-398450ca789f
+772.16 3304.63
+su=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+wake= mWakefulness=Awake
+enf=Permissive
+magisk=24896
+version= versionName=1.1
+vcode= versionCode=6 minSdk=30 targetSdk=34
+apk=package:/data/app/~~yLQEiiTTggN--EVo9SIyeA==/com.jamman.horizonx-Ttomlzl0lEEW_ESSe6WZYA==/base.apk

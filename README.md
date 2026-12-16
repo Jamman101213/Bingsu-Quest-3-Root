@@ -9,6 +9,7 @@
 | Boot (ID proof) | `9f6185b4-f943-4211-9d9d-475129fdda8b` |
 | Boot (caps + Magisk) | `c6c14247-6b03-4cce-b6ed-71f1b764a0d1` |
 | Boot (full chain + payload, 2026-12-13) | `089fe71d-a9fa-4bfb-850a-eea2df4d4263` |
+| Boot (EUID-only 50 ms, auto-run, 2026-12-15) | `a11daab7-f23a-4dc9-b472-398450ca789f` |
 | SELinux at start | Enforcing |
 | SELinux at release | Permissive |
 | Proof | `uid=0(root) gid=0(root) ...` from `/system/bin/id` |
@@ -35,10 +36,11 @@ debugging enabled. It:
 - pushes only the local repository assets (no pre-existing device binaries);
 - leaks the KASLR slide, wins the SELinux gate with up to **250 attempts**,
   then starts the holder and runs the three-field `euid` / `securebits` /
-  `cap_bset` chain with the original 1 s pre-sleep (the cred races lose at
-  250 ms). The chain budget is 250 attempts per field from both the
-  one-click and the app, and `bingsu_gate.sh` clamps each step so every port
-  stays in range;
+  `cap_bset` chain. Only the `euid` step uses a 50 ms pre-sleep to cut dead
+  time per attempt; `securebits` and `cap_bset` keep the proven 1 s pre-sleep
+  (the cred races lose at 250 ms). The chain budget is 250 attempts per field
+  from both the one-click and the app, and `bingsu_gate.sh` clamps each step
+  so every port stays in range;
 - waits for the runtime Magisk payload and verifies `su -c id` really reports
   `uid=0`, then prints the proof.
 
@@ -55,6 +57,13 @@ and `su` verification) is preserved under `evidence/boot_089fe71d/`:
 The 2026-12-14 fast-path run on boot `c54d16fb` is under
 `evidence/boot_c54d16fb_full_root/`: the awake-vs-asleep SELinux probes, the
 three-field chain, the holder/Magisk session, and the final `uid=0` proof.
+
+The 2026-12-15 auto-run on boot `a11daab7` is under
+`evidence/boot_a11daab7_euid50_auto/`: the SELinux gate won at attempt 90,
+then the EUID-only 50 ms override won `euid` on attempt 1. `securebits` won on
+attempt 8 and `cap_bset` on attempt 7 with the proven 1 s pre-sleep. The
+payload reported `ROOTBEER_RESULT=1` and `manager=com.singularity.magisk`;
+`su -c id` returned `uid=0(root) ... u:r:magisk:s0`.
 
 The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed
@@ -90,10 +99,13 @@ earlier eight-field chain remains documented below.
   250 ms pre-sleep, 250 attempts. Boot `0b9aa337` won at attempt 62 with the
   old 1 s pre-sleep (110 s); boot `b1d51513` won at attempt 86 with 250 ms
   (80 s); boot `643eb9f1` won at attempt 22 (app, display asleep).
-- **Cred chain:** keep `sleep_us=1000000` for `bingsu_chain.sh`. On
-  `b1d51513`, 250 ms lost 64/64 euid attempts, while 1 s is the proven
-  setting (euid 3, securebits 12 on that boot; 10/7/3 on `c54d16fb`;
-  52/45/51 on `643eb9f1` from the app).
+- **Cred chain:** `bingsu_chain.sh` defaults to `sleep_us=1000000` and
+  overrides to `50000` only for the `euid` step; `securebits` and `cap_bset`
+  keep the proven 1 s pre-sleep. On `b1d51513`, 250 ms lost 64/64 euid
+  attempts, while 1 s is the proven setting for the full chain (euid 3,
+  securebits 12 on that boot; 10/7/3 on `c54d16fb`; 52/45/51 on `643eb9f1`
+  from the app). With the EUID-only 50 ms override, fresh Enforcing boot
+  `a11daab7` won euid on attempt 1, then securebits 8 and cap_bset 7 at 1 s.
 - **Chain liveness:** `bingsu_chain.sh` writes `CHAIN_START` and
   `CHAIN_STEP <field> start` before each gate. Without it the app saw an
   empty status file for the first ~100 s and killed a healthy chain.
