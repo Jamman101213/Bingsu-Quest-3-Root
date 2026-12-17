@@ -1,0 +1,181 @@
+===== session Thu Dec 17 14:49:18 PST 2026 =====
+uid=0(root) gid=0(root) groups=0(root) context=u:r:shell:s0
+Uid:	0	0	0	0
+CapInh:	0000000000000000
+CapPrm:	00000000ffffffff
+CapEff:	00000000ffffffff
+CapBnd:	00000000ffffffff
+CapAmb:	0000000000000000
+enforce=0
+capeff=00000000ffffffff
+===== partition safety precheck =====
+/dev/block/dm-15 /system_ext ext4 ro,seclabel,relatime 0 0
+/dev/block/dm-16 /vendor ext4 ro,seclabel,relatime,discard 0 0
+/dev/block/dm-20 /product ext4 ro,seclabel,relatime 0 0
+/dev/block/dm-17 /odm ext4 ro,seclabel,relatime,discard 0 0
+daemon_sock=/data/local/tmp/rootbeer_daemon.sock
+daemon_start=yes
+daemon_probe=yes
+magisk_attempt=yes
+adb_usable=1 mode=700 0:0
+===== payload =====
+su-prompt shim: /data/local/tmp/librootbeer_su.so
+[sl-magisk] safety: system partitions all read-only; partition writes disabled
+[sl-magisk] using apk: /data/local/tmp/singularity-Magisk.apk (6054294 bytes)
+[sl-magisk] extracted magisk64
+[sl-magisk] extracted magiskboot
+[sl-magisk] extracted magiskinit
+[sl-magisk] extracted magiskpolicy
+[sl-magisk] extracted busybox
+[sl-magisk] extracted magisk32
+[sl-magisk] extracted stub.apk
+[sl-magisk] extracted assets/*.sh into /data/adb/magisk
+[sl-magisk] manager already up to date (installed vcode=30700 vname=1db2ceaf, latest vcode=30700 vname=1db2ceaf); skipping install
+[sl-magisk] /debug_ramdisk: mounted=0 entries=[]
+[sl-magisk] mounted tmpfs at /debug_ramdisk
+[sl-magisk] mounted worker tmpfs
+[sl-magisk] WARNING: make-private on worker failed
+[sl-magisk] preinit-device: resetprop: get prop [ro.crypto.state]=[encrypted]
+resetprop: get prop [ro.crypto.type]=[file]
+resetprop: get prop [ro.crypto.metadata.enabled]=[true]
+metadata
+[sl-magisk] magiskpolicy --live --magisk applied
+[sl-magisk] NOT restarting the framework; Zygisk will not inject already-running procs
+[sl-magisk]   (set SL_RESTART_ZYGOTE=1 for the full live_setup.sh behaviour)
+[sl-magisk] starting magiskd early so settings apply before post-fs-data
+[sl-magisk] zygisk setting before post-fs-data: 1
+[sl-magisk] zygisk enabled (explicitly enabled in Magisk)
+[sl-magisk] post-fs-data ...
+[sl-magisk] magiskd up; ver=1db2ceaf:MAGISK:D (30700)
+[sl-magisk] WARNING: /system/bin/magisk missing after post-fs-data
+[sl-magisk] zygisk loader injected into /system/lib*
+[sl-magisk] magisk.db writable
+[sl-magisk] seeded adb-shell su policy
+[sl-magisk] service ...
+[sl-magisk] boot-complete ...
+[sl-magisk] zygisk property armed for the next zygote (/system/lib64/libzygisk.so)
+[sl-magisk] zygisk armed; one zygote reload is needed to load /system/lib64/libzygisk.so
+[sl-magisk] done. daemon=up ver=1db2ceaf:MAGISK:D (30700) modules=1 manager=installed
+[sl-magisk] NOTE: Zygisk is armed; the app reloads zygote once after this session to load it
+[sl-magisk] cleaning up temp files ...
+payload_rc=0
+===== state =====
+enforce=0
+magiskd=27678
+drwx--x--x 3 root root    200 2026-12-17 14:49 /debug_ramdisk
+drwxrwxrwx 6 root root    160 2026-12-17 14:49 /debug_ramdisk/.magisk
+-rwxr-xr-x 1 root root 510040 2026-12-17 14:49 /debug_ramdisk/magisk64
+zygote64=882
+===== inject /system/bin mirror (in-memory only) =====
+magisk64=/debug_ramdisk/magisk64
+mirror: total=400 reg=181 dir=3 lnk=216 skipped=0
+clone sh                       mode=0100755 uid=0 gid=2000 size=315216
+clone toybox                   mode=0100755 uid=0 gid=2000 size=541256
+clone app_process              mode=0120777 uid=0 gid=0 size=13 (not regular)
+clone bootstrap/linker64       mode=0100755 uid=0 gid=2000 size=2019136
+clone su                       mode=0100755 uid=0 gid=0 size=510040
+clone magisk                   mode=0100755 uid=0 gid=0 size=510040
+MOUNTED /system/bin entries=405 (su mode=0100755 uid=0 size=510040; sh mode=0100755 size=315216)
+submount_rc=0
+-rwxr-xr-x 1 root root 510040 2026-12-17 14:49 /system/bin/su
+app_uid_su=0
+app_uid_su_rc=0
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+init_su_rc=0
+===== verify (zygote ns) =====
+ns=mnt:[4026534574]
+-rwxr-xr-x 1 root root 510040 2026-12-17 14:49 /system/bin/su
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+zygote_su_rc=0
+===== verify mirror visibility (no su prompt) =====
+app: pkg=com.jamman.horizonx pid=6621 uid=10211
+uid=10211(u0_a211) gid=10211(u0_a211) groups=10211(u0_a211) context=u:r:shell:s0
+-rwxr-xr-x 1 root root 510040 2026-12-17 14:49 /system/bin/su
+===== magisk db =====
+uid=2000|policy=2|until=0|logging=0|notification=0
+uid=10067|policy=1|until=0|logging=1|notification=0
+uid=10096|policy=1|until=0|logging=1|notification=0
+uid=10138|policy=1|until=0|logging=1|notification=0
+uid=10139|policy=1|until=0|logging=1|notification=0
+uid=10140|policy=1|until=0|logging=1|notification=0
+uid=10141|policy=1|until=0|logging=1|notification=0
+uid=10142|policy=1|until=0|logging=1|notification=0
+uid=10143|policy=1|until=0|logging=1|notification=0
+uid=10144|policy=1|until=0|logging=1|notification=0
+uid=10145|policy=1|until=0|logging=1|notification=0
+uid=10146|policy=1|until=0|logging=1|notification=0
+uid=10147|policy=1|until=0|logging=1|notification=0
+uid=10148|policy=1|until=0|logging=1|notification=0
+uid=10149|policy=1|until=0|logging=1|notification=0
+uid=10150|policy=1|until=0|logging=1|notification=0
+uid=10151|policy=1|until=0|logging=1|notification=0
+uid=10152|policy=1|until=0|logging=1|notification=0
+uid=10153|policy=1|until=0|logging=1|notification=0
+uid=10154|policy=1|until=0|logging=1|notification=0
+uid=10155|policy=1|until=0|logging=1|notification=0
+uid=10156|policy=1|until=0|logging=1|notification=0
+uid=10157|policy=1|until=0|logging=1|notification=0
+uid=10158|policy=1|until=0|logging=1|notification=0
+uid=10160|policy=1|until=0|logging=1|notification=0
+uid=10162|policy=1|until=0|logging=1|notification=0
+uid=10163|policy=1|until=0|logging=1|notification=0
+uid=10165|policy=1|until=0|logging=1|notification=0
+uid=10166|policy=1|until=0|logging=1|notification=0
+uid=10167|policy=1|until=0|logging=1|notification=0
+uid=10168|policy=1|until=0|logging=1|notification=0
+uid=10169|policy=1|until=0|logging=1|notification=0
+uid=10170|policy=1|until=0|logging=1|notification=0
+uid=10171|policy=1|until=0|logging=1|notification=0
+uid=10172|policy=1|until=0|logging=1|notification=0
+uid=10173|policy=1|until=0|logging=1|notification=0
+uid=10174|policy=1|until=0|logging=1|notification=0
+uid=10175|policy=1|until=0|logging=1|notification=0
+uid=10176|policy=2|until=0|logging=1|notification=0
+uid=10177|policy=1|until=0|logging=1|notification=0
+uid=10178|policy=1|until=0|logging=1|notification=0
+uid=10179|policy=1|until=0|logging=1|notification=0
+uid=10180|policy=2|until=0|logging=1|notification=0
+uid=10181|policy=2|until=0|logging=1|notification=0
+uid=10183|policy=1|until=0|logging=1|notification=0
+uid=10184|policy=1|until=0|logging=1|notification=0
+uid=10185|policy=1|until=0|logging=1|notification=0
+uid=10186|policy=1|until=0|logging=1|notification=0
+uid=10187|policy=1|until=0|logging=1|notification=0
+uid=10188|policy=1|until=0|logging=1|notification=0
+uid=10189|policy=1|until=0|logging=1|notification=0
+uid=10196|policy=1|until=0|logging=1|notification=0
+uid=10198|policy=1|until=0|logging=1|notification=0
+uid=10199|policy=1|until=0|logging=1|notification=0
+uid=10200|policy=1|until=0|logging=1|notification=0
+uid=10201|policy=2|until=0|logging=1|notification=0
+uid=10202|policy=1|until=0|logging=1|notification=0
+uid=10203|policy=2|until=0|logging=1|notification=1
+uid=10204|policy=2|until=0|logging=1|notification=0
+uid=10205|policy=1|until=0|logging=1|notification=0
+uid=10206|policy=1|until=0|logging=1|notification=0
+uid=10207|policy=1|until=0|logging=1|notification=0
+uid=10208|policy=1|until=0|logging=1|notification=0
+uid=10209|policy=2|until=0|logging=1|notification=0
+uid=10210|policy=1|until=0|logging=1|notification=0
+uid=10211|policy=2|until=0|logging=1|notification=0
+uid=10212|policy=1|until=0|logging=1|notification=0
+uid=10213|policy=2|until=0|logging=1|notification=1
+uid=10215|policy=2|until=0|logging=1|notification=1
+uid=10216|policy=1|until=0|logging=1|notification=0
+uid=10218|policy=2|until=0|logging=1|notification=0
+key=zygisk|value=1
+key=mnt_ns|value=0
+key=bootloop|value=0
+===== final mounts under /system/bin =====
+208998 36 0:290 / /system/bin rw,relatime shared:48 - tmpfs tmpfs rw,seclabel,size=16384k,mode=755
+root_backend=magisk
+daemon_spare=started
+magisk_policies=count(*)=71
+magisk_mgr_reset=com.singularity.magisk
+app_uid_su_link=0
+app_uid_su_link_rc=0
+tmp_su=kept
+led_perm=-rw-rw-rw-
+daemon_guard=started (12h)
+result written: /data/local/tmp/rootbeer_result
+SESSION_DONE
