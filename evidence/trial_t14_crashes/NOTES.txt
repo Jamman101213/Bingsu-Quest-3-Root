@@ -1,0 +1,16 @@
+trial=t14 crash-cycle notes
+
+The harness at the time wrote crash.txt after updating $boot to the post-crash
+boot, so cycle1/crash.txt mislabels boot_before. The accurate values are in
+host_log.txt:
+
+- cycle 1: tap on boot bb7fd87a-5054-4994-97fd-49df31ce26d4; device rebooted to
+  14500fe6-0c4d-4c73-b4ed-e80a1f63b3cd; CRASH elapsed_s=96.9; last watcher
+  T=139.25, Enforcing, Asleep, wlsum=0x1, suspend=0, gate attempt 68 miss.
+- cycle 2: tap on boot 14500fe6-0c4d-4c73-b4ed-e80a1f63b3cd; device rebooted to
+  568de2a3-dedd-4dd2-ba49-38e23f234d30; CRASH elapsed_s=103.2; last watcher
+  T=138.49, Enforcing, Asleep, wlsum=0x1, suspend=0, gate attempt 66 miss.
+- cycle 3: succeeded on boot 568de2a3-dedd-4dd2-ba49-38e23f234d30; see
+  evidence/boot_568de2a3_trial_t14/.
+
+boot_trial.ps1 was fixed after t14 to save $bootBefore before updating $boot.

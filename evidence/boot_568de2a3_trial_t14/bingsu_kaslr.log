@@ -1,0 +1,14 @@
+filterprobe2 start
+IOC_ID ret=0 id=63
+ENABLE ret=0
+DISABLE ret=0
+filter=[common_pid == 1234567] ret=0
+filter=[common_pid == 1 || common_pid == 2] ret=0
+filter=[common_pid == 1 || common_pid == 2 &&] ret=-22 errno=22
+spray made=800 bound=800 fail=0
+closed 800
+filter=[common_pid == 1 || common_pid == 2 &&] ret=-22 errno=22
+spray made=880 bound=880 fail=0
+closed 880
+filter=[common_pid == 1 || common_pid == 2 &&] ret=-22 errno=22
+filterprobe2 done

@@ -1,0 +1,2 @@
+﻿trial=t14 cycle=2 boot_before=568de2a3-dedd-4dd2-ba49-38e23f234d30 crash_boot=568de2a3-dedd-4dd2-ba49-38e23f234d30 elapsed_s=103.2
+last_watch=T=138.49 enf=Enforcing wake=[  mWakefulness=Asleep] wakelock=1 wlsum=0x1 suspend=0 suspfail=? gate=[GATE_PROGRESS attempt=66 miss] euid=[] sec=[] cap=[] chain=[] cred=[] rootok=[] payload=[] sess=[] m=[] ps=[gp=0 cp=0 xp=1 hp=0]

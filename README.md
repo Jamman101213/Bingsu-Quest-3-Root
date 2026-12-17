@@ -222,20 +222,38 @@ new boot, and non-crash failures recorded as failed trials.
   HorizonX 1.1.1 (v7), battery 74% AC, no leftover race/watcher processes.
   Host sleep False. The fresh reboot took ~2.5 min for Wi-Fi to reconnect
   (outside the tap→su measurement).
+- **t14** (successful boot `568de2a3`,
+  `evidence/boot_568de2a3_trial_t14/`, crash cycles in
+  `evidence/trial_t14_crashes/`): success on cycle 3 in **166.14 s**
+  host-verified (tap→`su -c id` `uid=0`), after two gate-triggered crashes
+  counted as failed attempts and auto-retried. Cycle 1 (boot `bb7fd87a`)
+  panicked during the gate at gate attempt 68 (`elapsed=96.9 s`, display
+  Asleep `wlsum=0x1 suspend=0`); cycle 2 (boot `14500fe6`) panicked at gate
+  attempt 66 (`elapsed=103.2 s`, Asleep `wlsum=0x1 suspend=0`). Cycle 3 won
+  gate attempt 130, euid 1, securebits 14, cap_bset 2 (`CHAIN_ALL_OK`);
+  watcher saw `BINGSU_ROOT_OK`, magiskd 5832, `BINGSU_PAYLOAD_DONE rc=0` and
+  `SESSION_DONE` at `T=250.65` while display stayed Asleep with
+  `wlsum=0x1 suspend=0 suspfail=0` on every sample (`suspend_success=0`,
+  `suspend_fail=0`). Final `uid=0`, Permissive, magiskd 5832,
+  `mWakefulness=Awake`, manager 30700, HorizonX 1.1.1 (v7), battery 77% AC,
+  host sleep False, no leftover race/watcher processes. The harness
+  crash.txt `boot_before` labeling bug was fixed after t14; see
+  `evidence/trial_t14_crashes/NOTES.txt`.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
-- The FGS suspend fix is verified on-device (t7, t8, t9, t13), but the ~60 s
-  average target is **not yet met**: each gate attempt costs ~1 s and the
-  chain's securebits/cap_bset attempts cost ~1.5-2 s each, so the four
-  successful FGS-verified trials needed 131, 69, 72 and 44 SELinux gate
-  attempts (163.19, 153.31, 136.90 and 151.17 s; average 151.14 s); t10 failed
-  non-crash at the cap_bset step and t11 crashed at cap_bset after gate 75,
-  then its retry boot was blocked by a reprojected HorizonOS "Restore App"
-  dialog for Animal Company (`UI_NOT_READY`). t12 on boot `318c0506` reached
-  `BINGSU_ROOT_OK`/`SESSION_DONE` and was rooted on-device, but the headset
-  dropped off Wi-Fi/ADB for ~18 min after display wake, so host verification
-  was invalid and it is not counted in the average. Further fresh-boot trials
-  are pending.
+- The FGS suspend fix is verified on-device (t7, t8, t9, t13, t14), but the
+  ~60 s average target is **not yet met**: each gate attempt costs ~1 s and
+  the chain's securebits/cap_bset attempts cost ~1.5-2 s each, so the five
+  successful FGS-verified trials needed 131, 69, 72, 44 and 130 SELinux gate
+  attempts (163.19, 153.31, 136.90, 151.17 and 166.14 s; average 154.14 s);
+  t10 failed non-crash at the cap_bset step, t11 crashed at cap_bset after
+  gate 75 and its retry boot was blocked by a reprojected HorizonOS "Restore
+  App" dialog for Animal Company (`UI_NOT_READY`), and t14 needed two
+  gate-triggered crash retries before cycle 3 succeeded. t12 on boot
+  `318c0506` reached `BINGSU_ROOT_OK`/`SESSION_DONE` and was rooted on-device,
+  but the headset dropped off Wi-Fi/ADB for ~18 min after display wake, so
+  host verification was invalid and it is not counted in the average. Further
+  fresh-boot trials are pending.
 
 ---
 
