@@ -165,11 +165,18 @@ new boot, and non-crash failures recorded as failed trials.
   Asleep from `T=91.82` to `T=247.90` with `wakelock=1 wlsum=0x1 suspend=0`
   on every watcher sample, `suspend_success=0`, `host_sleep=False`, manager
   30700, SELinux Permissive, final `uid=0`, `mWakefulness=Awake`.
+- **t8** (boot `6d885da0`, `evidence/boot_6d885da0_trial_t8/`): success in
+  153.31 s on cycle 1 with no crashes; gate/euid/securebits/cap_bset attempts
+  69/1/1/15. Display stayed Asleep through the chain with `wakelock=1
+  wlsum=0x1 suspend=0`; on-device root finished ~105 s after tap, but the host
+  briefly lost ADB (~18 s, same boot) after the app woke the display, so the
+  host-verified timing includes that gap. Final `uid=0`, SELinux Permissive,
+  `mWakefulness=Awake`, manager 30700.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
-- The FGS suspend fix is verified on-device (t7), but the ~60 s average target
-  is **not yet met**: each gate attempt costs ~1 s, and t7's successful boot
-  needed 131 SELinux attempts. Further fresh-boot trials are pending.
+- The FGS suspend fix is verified on-device (t7, t8), but the ~60 s average
+  target is **not yet met**: each gate attempt costs ~1 s, and t7/t8 needed
+  131 and 69 SELinux attempts. Further fresh-boot trials are pending.
 
 ---
 
