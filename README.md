@@ -251,17 +251,30 @@ new boot, and non-crash failures recorded as failed trials.
   Permissive, magiskd 27678, `mWakefulness=Awake`, manager 30700, HorizonX
   1.1.1 (v7), battery 78% AC, host sleep False, no leftover race/watcher
   processes.
+- **t16** (boot `fc0864c6`, `evidence/boot_fc0864c6_trial_t16/`): success on
+  cycle 1 in **96.65 s** host-verified (tap→`su -c id` `uid=0`), no crashes.
+  Gate 73, euid 5, securebits 5, cap_bset 2 (`CHAIN_ALL_OK`); watcher saw
+  `BINGSU_ROOT_OK` and magiskd 7561 while display was Asleep with
+  `wlsum=0x1 suspend=0 suspfail=0` on every sample (no nonzero suspend lines,
+  `suspend_success=0`, `suspend_fail=0`). The watcher stopped once host `su`
+  verified at `T=170.40`; `session.log` confirms `payload_rc=0` and
+  `SESSION_DONE`, and `rootbeer_payload_result` shows Magisk
+  `up_to_date vcode=30700`. ADB dropped again right after root verification
+  and delayed artifact collection until reconnect on the same boot; final
+  `uid=0`, Permissive, magiskd 7561, `mWakefulness=Awake`, manager 30700,
+  HorizonX 1.1.1 (v7), battery 78% AC, host sleep False, no leftover
+  race/watcher processes.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
-- The FGS suspend fix is verified on-device (t7, t8, t9, t13, t14, t15), but
-  the ~60 s average target is **not yet met**: each gate attempt costs ~1 s and
-  the chain's securebits/cap_bset attempts cost ~1.5-2 s each, so the six
-  successful FGS-verified trials needed 131, 69, 72, 44, 130 and 69 SELinux
-  gate attempts (163.19, 153.31, 136.90, 151.17, 166.14 and 86.96 s; average
-  142.95 s); t10 failed non-crash at the cap_bset step, t11 crashed at cap_bset
-  after gate 75 and its retry boot was blocked by a reprojected HorizonOS
-  "Restore App" dialog for Animal Company (`UI_NOT_READY`), and t14 needed two
-  gate-triggered crash retries before cycle 3 succeeded. t12 on boot
+- The FGS suspend fix is verified on-device (t7, t8, t9, t13, t14, t15, t16),
+  but the ~60 s average target is **not yet met**: each gate attempt costs ~1 s
+  and the chain's securebits/cap_bset attempts cost ~1.5-2 s each, so the seven
+  successful FGS-verified trials needed 131, 69, 72, 44, 130, 69 and 73 SELinux
+  gate attempts (163.19, 153.31, 136.90, 151.17, 166.14, 86.96 and 96.65 s;
+  average 136.33 s); t10 failed non-crash at the cap_bset step, t11 crashed at
+  cap_bset after gate 75 and its retry boot was blocked by a reprojected
+  HorizonOS "Restore App" dialog for Animal Company (`UI_NOT_READY`), and t14
+  needed two gate-triggered crash retries before cycle 3 succeeded. t12 on boot
   `318c0506` reached `BINGSU_ROOT_OK`/`SESSION_DONE` and was rooted on-device,
   but the headset dropped off Wi-Fi/ADB for ~18 min after display wake, so
   host verification was invalid and it is not counted in the average. Further
