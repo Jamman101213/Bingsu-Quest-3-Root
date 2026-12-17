@@ -79,9 +79,10 @@ display asleep. PowerManagerService's `no_cached_wake_locks` rule disabled the
 app's partial wake lock once the sleeping activity became TOP_SLEEPING (12),
 releasing the suspend blocker; VRPM's 120 s SLEEP timer then entered `s2idle`.
 HorizonX 1.1.1 now runs the race under `RaceGuardService`, a `specialUse`
-foreground service that keeps the UID at FOREGROUND_SERVICE (4). The APK and
-72 unit tests are built; the display-asleep wake-lock check and fresh-boot
-timing rerun are pending because the headset went offline on 2026-12-16.
+foreground service that keeps the UID at FOREGROUND_SERVICE (4). On boot
+`e1e91b64` (trial `t7`) the display stayed asleep for 156 s with
+`mWakeLockSummary=0x1`, `suspend=0`, and no `DEVICE_SUSPENDED`; `su -c id`
+returned `uid=0` in 163.19 s after two crash retries (see below).
 
 The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed
@@ -155,10 +156,20 @@ new boot, and non-crash failures recorded as failed trials.
   543.48 s; gate attempt 133, euid/securebits/cap_bset 1/8/2; device offline
   twice during the run (356.7→472.8 s and 487.8→696.1 s) from the display-asleep
   suspend; final `uid=0`, SELinux Permissive, `mWakefulness=Awake`.
+- **t7** (boot `e1e91b64`, `evidence/boot_e1e91b64_trial_t7/`, crashed cycles
+  in `evidence/trial_t7_crashes/`): success in 163.19 s on cycle 3. Cycles 1
+  and 2 won the SELinux gate (attempts 128 and 92) and euid (attempts 1 and
+  41), then panicked/rebooted during the securebits step (attempts 4 and 8);
+  both were counted as failed attempts and auto-retried on new boots. Cycle 3
+  won gate/euid/securebits/cap_bset at attempts 131/1/13/1. The display was
+  Asleep from `T=91.82` to `T=247.90` with `wakelock=1 wlsum=0x1 suspend=0`
+  on every watcher sample, `suspend_success=0`, `host_sleep=False`, manager
+  30700, SELinux Permissive, final `uid=0`, `mWakefulness=Awake`.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
-- The average target is **not yet met**; the suspend fix above must be verified
-  on-device and clean fresh-boot trials repeated.
+- The FGS suspend fix is verified on-device (t7), but the ~60 s average target
+  is **not yet met**: each gate attempt costs ~1 s, and t7's successful boot
+  needed 131 SELinux attempts. Further fresh-boot trials are pending.
 
 ---
 
