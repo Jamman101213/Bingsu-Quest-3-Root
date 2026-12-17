@@ -1,0 +1,26 @@
+trial=t9
+boot=b39baf0a-e79f-45f5-8c2a-a30562760d97
+cycle=1
+crashes_before_success=0
+tap_to_su_id_seconds=136.9
+host_sleep_during_trial=False
+host_sleep_events=
+rooted=True
+gate=GATE_DONE ok attempt=72
+euid=GATE_DONE ok attempt=1
+securebits=GATE_DONE ok attempt=1
+cap_bset=GATE_DONE ok attempt=1
+chain=CHAIN_START boot=b39baf0a-e79f-45f5-8c2a-a30562760d97 holder=15824 | CHAIN_STEP euid start | euid rc=0 GATE_DONE ok attempt=1 | CHAIN_STEP sec start | sec rc=0 GATE_DONE ok attempt=1 | CHAIN_STEP cap start | cap rc=0 GATE_DONE ok attempt=1 | CHAIN_ALL_OK
+su_after=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+getenforce=Permissive
+magiskd=27568
+wake=mWakefulness=Awake
+wake_final=mWakefulness=Awake
+suspend_base=
+suspend_success=0
+suspend_fail=0
+app_version=versionCode=7 minSdk=30 targetSdk=34 versionName=1.1.1
+manager_version=versionCode=30700 minSdk=23 targetSdk=36 versionName=1db2ceaf
+tap_xy=250,379
+endpoint=192.168.4.76:5555
+host_log=trial_t9.txt / host_log.txt

@@ -1,0 +1,25 @@
+trial=t9 cycle=1
+boot=b39baf0a-e79f-45f5-8c2a-a30562760d97
+endpoint=192.168.4.76:5555
+su=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+getenforce=Permissive
+magiskd=27568
+wake=mWakefulness=Awake
+suspend_base=
+suspend_success=0
+suspend_fail=0
+power=mWakefulness=Awake |   mWakeLockSummary=0x1 |   mWakeLockSummary=0x1
+dmesg_suspend=
+uptime=245.93
+rooted=True
+elapsed_seconds=136.9
+tap_pre_uptime=75.50
+tap_post_uptime=76.10
+ui_to_tap_s=4.4
+prewake_call_ms=328
+tap_xy=250,379
+leftovers=
+app=versionCode=7 minSdk=30 targetSdk=34 versionName=1.1.1
+manager=versionCode=30700 minSdk=23 targetSdk=36 versionName=1db2ceaf
+target_line=T=193.21 enf=Permissive wake=[  mWakefulness=Awake] wakelock=0 wlsum=0x1 suspend=0 suspfail=0 gate=[GATE_DONE ok attempt=72] euid=[GATE_DONE ok attempt=1] sec=[GATE_DONE ok attempt=1] cap=[GATE_DONE ok attempt=1] chain=[CHAIN_ALL_OK] cred=[BINGSU_CRED=0xffffff88e41f0480 site=0xffffffe48340b370 pid=15824] rootok=[BINGSU_ROOT_OK] payload=[BINGSU_PAYLOAD_DONE rc=0] sess=[SESSION_DONE] m=[27568] ps=[gp=0 cp=0 xp=0 hp=0]
+collection_note=harness ADB drop during pull; missing artifacts and metadata collected after ADB reconnect

@@ -1,0 +1,14 @@
+sl_magisk_partitions=ro
+sl_magisk_apk=/data/local/tmp/singularity-Magisk.apk
+sl_magisk_databin=ok
+sl_magisk_pm=up_to_date vcode=30700 vname=1db2ceaf
+sl_magisk_debug_ramdisk="mounted=0 entries=[]"
+sl_magisk_tmpfs=ok
+sl_magisk_sepolicy=ok
+sl_magisk_zygote_restart=0
+sl_magisk_worker=ready
+sl_magisk_daemon=up ver=1db2ceaf:MAGISK:D (30700)
+sl_magisk_cli=missing
+sl_magisk_zygisk_lib=visible
+sl_magisk_zygisk=armed lib=/system/lib64/libzygisk.so
+sl_magisk=ok ver=1db2ceaf:MAGISK:D (30700) modules=1 manager=installed daemon=up

@@ -172,11 +172,23 @@ new boot, and non-crash failures recorded as failed trials.
   briefly lost ADB (~18 s, same boot) after the app woke the display, so the
   host-verified timing includes that gap. Final `uid=0`, SELinux Permissive,
   `mWakefulness=Awake`, manager 30700.
+- **t9** (boot `b39baf0a`, `evidence/boot_b39baf0a_trial_t9/`): success in
+  136.90 s on cycle 1 with no crashes; gate/euid/securebits/cap_bset attempts
+  72/1/1/1. Display stayed Asleep from `T=82.33` through `CHAIN_ALL_OK` at
+  `T=154.78` with `wakelock=1 wlsum=0x1 suspend=0` on every sample
+  (`suspend_success=0`, `suspend_fail=0`); `SESSION_DONE` at `T=159.94`
+  (~84 s after tap on-device). Host lost ADB briefly (208.2→212.6 s) after the
+  display woke, so host-verified timing includes that gap; a second ADB drop
+  during evidence pull stalled collection until the host adb daemon was
+  restarted, and the remaining artifacts/metadata were pulled afterward.
+  Final `uid=0`, SELinux Permissive, `mWakefulness=Awake`, app 1.1.1 (v7),
+  manager 30700.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
-- The FGS suspend fix is verified on-device (t7, t8), but the ~60 s average
-  target is **not yet met**: each gate attempt costs ~1 s, and t7/t8 needed
-  131 and 69 SELinux attempts. Further fresh-boot trials are pending.
+- The FGS suspend fix is verified on-device (t7, t8, t9), but the ~60 s average
+  target is **not yet met**: each gate attempt costs ~1 s, and the three
+  FGS-verified trials needed 131, 69 and 72 SELinux attempts (163.19, 153.31
+  and 136.90 s; average 151.13 s). Further fresh-boot trials are pending.
 
 ---
 
