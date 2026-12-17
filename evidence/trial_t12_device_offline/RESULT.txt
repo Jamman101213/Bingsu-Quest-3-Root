@@ -1,0 +1,25 @@
+trial=t12
+boot=318c0506-1b36-4932-9dc7-712ba477b1e2
+status=failed_device_offline
+rooted=unverified
+failure=device_left_network_after_BINGSU_ROOT_OK_during_payload_phase
+tap_host_s=82.7
+gate=GATE_DONE ok attempt=69 at watcher T=152.90
+euid=GATE_DONE ok attempt=3
+securebits=GATE_DONE ok attempt=1
+cap_bset=GATE_DONE ok attempt=1
+chain=CHAIN_ALL_OK
+rootok=BINGSU_ROOT_OK at watcher T=152.90
+magiskd=24279 at watcher T=154.68
+payload=never observed (no BINGSU_PAYLOAD_DONE)
+session=never observed (no SESSION_DONE)
+offline_at_host_s=181.2
+offline_timeout_at_host_s=424.5
+never_returned_through_host_s=977.2
+display=Asleep through last sample; wlsum=0x1 suspend=0 suspfail=0
+su_after=unreachable
+getenforce=unreachable
+host_sleep=False
+note=Host-verified su never obtained; not counted as a successful trial. Device did not answer ping or ADB on 192.168.4.0/22, 192.168.11.0/24, 192.168.1.0/24, or 10.0.0.0/24 and disappeared from the ARP table.
+endpoint=192.168.4.76:5555
+host_log=trial_t12.txt / host_log.txt
