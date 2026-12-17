@@ -1,0 +1,31 @@
+trial=t5
+boot=a3d5849e-f6db-4b13-a5e8-e62523ac266a
+cycle=1
+crashes_before_success=0
+host_measured=False
+host_cancelled=True
+rooted=True
+tap_to_su_id_seconds=not_host_measured
+tap_to_su_bounds_s=>=344.1s_to_magiskd ; app_woke_display_466.5s_after_tap
+tap_to_gate_done_attempt119_s=123.69
+tap_to_chain_all_ok_s=342.91
+tap_to_magiskd_first_seen_s=344.10
+tap_to_session_done_s=463.48
+tap_to_display_awake_s=466.54
+gate=GATE_DONE ok attempt=119
+euid=GATE_DONE ok attempt=6
+securebits=GATE_DONE ok attempt=9
+cap_bset=GATE_DONE ok attempt=3
+chain=CHAIN_ALL_OK
+su_after=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+getenforce=Permissive
+magiskd=20280
+wake=mWakefulness=Awake
+app_version=versionCode=7 minSdk=30 targetSdk=34 versionName=1.1.1
+manager_version=versionCode=30700 minSdk=23 targetSdk=36 versionName=1db2ceaf
+tap_xy=250,379
+tap_pre_uptime=1226.80
+tap_post_uptime=1229.37
+ui_to_tap_s=1110.5
+endpoint=192.168.4.76:5555
+notes=Host harness stalled ~1110s between UI ready and the pre-tap wake check (see host_log.txt), then tapped at uptime 1226.80s. The opencode server restart cancelled the host harness ~42s into the SELinux gate (host_log ends at gate attempt 81). The on-device app flow kept running on its own and rooted the boot. No host-side tap->su stopwatch exists for t5: the tap-to-* times above are reconstructed from trial_watch.log (0.5s device timeline), session.log header time (Wed Dec 16 15:21:21 PST 2026) and host_log.txt. su -c id was verified uid=0 afterward at 15:53:34 PST.

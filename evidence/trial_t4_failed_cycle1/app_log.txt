@@ -1,0 +1,246 @@
+﻿--------- beginning of main
+12-16 14:52:04.098  6910  6950 I RootbeerAdb: ADB identity ready (RSA/RSA)
+12-16 14:52:10.100  6910  6949 I RootbeerAdb: mDNS adb-tls-connect not found within 6000ms
+12-16 14:52:10.130  6910  6949 I RootbeerAdb: mDNS adb ports=[5555]
+12-16 14:52:10.131  6910  6949 I RootbeerAdb: Connecting via mDNS/loopback:5555
+12-16 14:52:10.140  6910  6949 I RootbeerAdb: mDNS/loopback:5555 returned true (isConnected=true)
+12-16 14:52:10.140  6910  6949 I RootbeerAdb: probe: opening shell:id
+12-16 14:52:10.143  6910  6949 I RootbeerAdb: probe: stream opened after 3ms
+12-16 14:52:10.154  6910  6949 I RootbeerAdb: probe: id output=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+12-16 14:52:10.154  6910  6949 I RootbeerAdb: __ROOTBEER_UID__
+12-16 14:52:10.154  6910  6949 I RootbeerAdb: ADB connected via mDNS/loopback:5555 as uid 2000
+12-16 14:52:10.155  6910  6949 D RootbeerAdb: shell: pidof magiskd 2>/dev/null
+12-16 14:52:10.188  6910  6949 D RootbeerAdb: shell: cat /sys/fs/selinux/enforce 2>/dev/null
+12-16 14:52:10.213  6910  6949 D RootbeerAdb: shell: ls -l /system/bin/su 2>/dev/null
+12-16 14:52:10.238  6910  6949 D RootbeerAdb: shell: timeout -k 2 8 su -c 'id -u' 2>/dev/null
+12-16 14:52:10.261  6910  6949 D RootbeerAdb: shell: timeout -k 2 8 /data/local/tmp/rb_su -c 'id -u' 2>/dev/null
+12-16 14:52:11.796  6910  6949 D RootbeerAdb: shell: timeout -k 2 8 /data/local/tmp/rb_su -c 'id -u' 2>/dev/null
+12-16 14:52:13.320  6910  6949 D RootbeerAdb: shell: timeout -k 2 8 /data/local/tmp/rb_su -c 'id -u' 2>/dev/null
+12-16 14:52:18.679  6910  6949 I RootbeerRoot: [INFO] HorizonX engine 1.1.1 ΓÇö CVE-2026-98260
+12-16 14:52:18.680  6910  6949 I RootbeerRoot: [INFO] Target: Quest 3 (eureka) ┬╖ API 34
+12-16 14:52:18.680  6910  6949 I RootbeerRoot: [OK] ADB connected ┬╖ mDNS/loopback:5555 ┬╖ shell uid 2000
+12-16 14:52:18.680  6910  6949 D RootbeerAdb: shell: id
+12-16 14:52:18.704  6910  6951 D RootbeerAdb: shell: pidof magiskd 2>/dev/null
+12-16 14:52:18.738  6910  6951 D RootbeerAdb: shell: cat /sys/fs/selinux/enforce 2>/dev/null
+12-16 14:52:18.762  6910  6951 D RootbeerAdb: shell: ls -l /system/bin/su 2>/dev/null
+12-16 14:52:18.785  6910  6951 D RootbeerAdb: shell: timeout -k 2 8 su -c 'id -u' 2>/dev/null
+12-16 14:52:18.808  6910  6951 D RootbeerAdb: shell: timeout -k 2 8 /data/local/tmp/rb_su -c 'id -u' 2>/dev/null
+12-16 14:52:20.335  6910  6951 D RootbeerAdb: shell: timeout -k 2 8 /data/local/tmp/rb_su -c 'id -u' 2>/dev/null
+12-16 14:52:21.859  6910  6951 D RootbeerAdb: shell: timeout -k 2 8 /data/local/tmp/rb_su -c 'id -u' 2>/dev/null
+12-16 14:52:21.883  6910  6951 D RootbeerAdb: shell: uname -r 2>/dev/null
+12-16 14:52:21.906  6910  6951 D RootbeerAdb: shell: getprop ro.build.version.incremental 2>/dev/null
+12-16 14:52:21.930  6910  6949 I RootbeerRoot: [INFO] Device kernel: 5.10.252-g3da587732ff5 ┬╖ OS build: 53145330037100520
+12-16 14:52:21.930  6910  6949 I RootbeerRoot: [INFO] Root method: Bingsu ┬╖ Quest 3 ┬╖ live cred + permissive SELinux ΓåÆ Lantern Magisk
+12-16 14:52:21.931  6910  6949 D RootbeerAdb: shell: pidof timer 2>/dev/null
+12-16 14:52:21.956  6910  6951 D RootbeerAdb: shell: pgrep -f '[b]ingsu_hold_fast' 2>/dev/null; pgrep -f '[b]ingsu_hold_caps2' 2>/dev/null
+12-16 14:52:22.017  6910  6951 I RootbeerRoot: [INFO] Extracting 19 payload files from the APKΓÇª
+12-16 14:52:22.191  6910  6951 D RootbeerAdb: shell: cat /proc/uptime 2>/dev/null
+12-16 14:52:22.208  6910  6951 D RootbeerAdb: shell: getprop ro.product.device 2>/dev/null
+12-16 14:52:22.222  6910  6951 D RootbeerAdb: shell: uname -r 2>/dev/null
+12-16 14:52:22.249  6910  6949 D RootbeerAdb: shell: getprop ro.build.version.incremental 2>/dev/null
+12-16 14:52:22.262  6910  6949 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:52:22.285  6910  6949 I RootbeerRoot: [INFO] Bingsu ┬╖ 5.10.252-g3da587732ff5 ┬╖ boot 9a732c91-def1-40a9-b2d9-7ca9e3ae3a96 ┬╖ fast path
+12-16 14:52:22.285  6910  6949 D RootbeerAdb: shell: cat /proc/meminfo 2>/dev/null
+12-16 14:52:22.310  6910  6949 D RootbeerAdb: shell: chmod 0777 /data/local/tmp 2>/dev/null; mkdir -p /data/local/tmp/rb 2>/dev/null; chmod 0777 /data/local/tmp/rb 2>/dev/null
+12-16 14:52:22.356  6910  6951 I RootbeerRoot: [EXEC] Push uar_exp_er (1.8 MB)
+12-16 14:52:22.357  6910  6951 D RootbeerAdb: push: /data/local/tmp/uar_exp_er (1901528 bytes) via /data/local/tmp/uar_exp_er.part
+12-16 14:52:22.384  6910  6951 D RootbeerAdb: push: sent 1901528 bytes
+12-16 14:52:22.395  6910  6951 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/uar_exp_er.part' 2>/dev/null || wc -c < '/data/local/tmp/uar_exp_er.part'
+12-16 14:52:22.418  6910  6951 D RootbeerAdb: shell: mv -f '/data/local/tmp/uar_exp_er.part' '/data/local/tmp/uar_exp_er' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.442  6910  6951 D RootbeerAdb: push: /data/local/tmp/uar_exp_er ok (1901528 bytes)
+12-16 14:52:22.442  6910  6951 I RootbeerRoot: [EXEC] Push uar_exp_retry (1.8 MB)
+12-16 14:52:22.442  6910  6951 D RootbeerAdb: push: /data/local/tmp/uar_exp_retry (1896128 bytes) via /data/local/tmp/uar_exp_retry.part
+12-16 14:52:22.480  6910  6951 D RootbeerAdb: push: sent 1896128 bytes
+12-16 14:52:22.491  6910  6951 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/uar_exp_retry.part' 2>/dev/null || wc -c < '/data/local/tmp/uar_exp_retry.part'
+12-16 14:52:22.515  6910  6951 D RootbeerAdb: shell: mv -f '/data/local/tmp/uar_exp_retry.part' '/data/local/tmp/uar_exp_retry' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.540  6910  6951 D RootbeerAdb: push: /data/local/tmp/uar_exp_retry ok (1896128 bytes)
+12-16 14:52:22.540  6910  6951 I RootbeerRoot: [EXEC] Push bingsu_hold_fast (1.5 MB)
+12-16 14:52:22.540  6910  6951 D RootbeerAdb: push: /data/local/tmp/bingsu_hold_fast (1609736 bytes) via /data/local/tmp/bingsu_hold_fast.part
+12-16 14:52:22.582  6910  6951 D RootbeerAdb: push: sent 1609736 bytes
+12-16 14:52:22.603  6910  6951 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/bingsu_hold_fast.part' 2>/dev/null || wc -c < '/data/local/tmp/bingsu_hold_fast.part'
+12-16 14:52:22.616  6910  6951 D RootbeerAdb: shell: mv -f '/data/local/tmp/bingsu_hold_fast.part' '/data/local/tmp/bingsu_hold_fast' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.639  6910  6951 D RootbeerAdb: push: /data/local/tmp/bingsu_hold_fast ok (1609736 bytes)
+12-16 14:52:22.639  6910  6951 I RootbeerRoot: [EXEC] Push bingsu_gate.sh (5 KB)
+12-16 14:52:22.639  6910  6951 D RootbeerAdb: push: /data/local/tmp/bingsu_gate.sh (5442 bytes) via /data/local/tmp/bingsu_gate.sh.part
+12-16 14:52:22.642  6910  6951 D RootbeerAdb: push: sent 5442 bytes
+12-16 14:52:22.663  6910  6951 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/bingsu_gate.sh.part' 2>/dev/null || wc -c < '/data/local/tmp/bingsu_gate.sh.part'
+12-16 14:52:22.676  6910  6951 D RootbeerAdb: shell: mv -f '/data/local/tmp/bingsu_gate.sh.part' '/data/local/tmp/bingsu_gate.sh' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.700  6910  6951 D RootbeerAdb: push: /data/local/tmp/bingsu_gate.sh ok (5442 bytes)
+12-16 14:52:22.700  6910  6951 I RootbeerRoot: [EXEC] Push bingsu_chain.sh (3 KB)
+12-16 14:52:22.701  6910  6951 D RootbeerAdb: push: /data/local/tmp/bingsu_chain.sh (2593 bytes) via /data/local/tmp/bingsu_chain.sh.part
+12-16 14:52:22.704  6910  6951 D RootbeerAdb: push: sent 2593 bytes
+12-16 14:52:22.724  6910  6951 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/bingsu_chain.sh.part' 2>/dev/null || wc -c < '/data/local/tmp/bingsu_chain.sh.part'
+12-16 14:52:22.749  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/bingsu_chain.sh.part' '/data/local/tmp/bingsu_chain.sh' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.772  6910  6949 D RootbeerAdb: push: /data/local/tmp/bingsu_chain.sh ok (2593 bytes)
+12-16 14:52:22.772  6910  6949 I RootbeerRoot: [EXEC] Push filterprobe2 (37 KB)
+12-16 14:52:22.773  6910  6949 D RootbeerAdb: push: /data/local/tmp/filterprobe2 (38336 bytes) via /data/local/tmp/filterprobe2.part
+12-16 14:52:22.776  6910  6949 D RootbeerAdb: push: sent 38336 bytes
+12-16 14:52:22.786  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/filterprobe2.part' 2>/dev/null || wc -c < '/data/local/tmp/filterprobe2.part'
+12-16 14:52:22.810  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/filterprobe2.part' '/data/local/tmp/filterprobe2' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.834  6910  6949 D RootbeerAdb: push: /data/local/tmp/filterprobe2 ok (38336 bytes)
+12-16 14:52:22.835  6910  6949 I RootbeerRoot: [EXEC] Push bingsu_payload.sh (561 B)
+12-16 14:52:22.835  6910  6949 D RootbeerAdb: push: /data/local/tmp/bingsu_payload.sh (561 bytes) via /data/local/tmp/bingsu_payload.sh.part
+12-16 14:52:22.838  6910  6949 D RootbeerAdb: push: sent 561 bytes
+12-16 14:52:22.859  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/bingsu_payload.sh.part' 2>/dev/null || wc -c < '/data/local/tmp/bingsu_payload.sh.part'
+12-16 14:52:22.882  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/bingsu_payload.sh.part' '/data/local/tmp/bingsu_payload.sh' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.906  6910  6949 D RootbeerAdb: push: /data/local/tmp/bingsu_payload.sh ok (561 bytes)
+12-16 14:52:22.906  6910  6949 I RootbeerRoot: [EXEC] Push session.sh (26 KB)
+12-16 14:52:22.906  6910  6949 D RootbeerAdb: push: /data/local/tmp/session.sh (26848 bytes) via /data/local/tmp/session.sh.part
+12-16 14:52:22.909  6910  6949 D RootbeerAdb: push: sent 26848 bytes
+12-16 14:52:22.930  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/session.sh.part' 2>/dev/null || wc -c < '/data/local/tmp/session.sh.part'
+12-16 14:52:22.943  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/session.sh.part' '/data/local/tmp/session.sh' 2>&1; echo __rb_mv__=$?
+12-16 14:52:22.967  6910  6949 D RootbeerAdb: push: /data/local/tmp/session.sh ok (26848 bytes)
+12-16 14:52:22.967  6910  6949 I RootbeerRoot: [EXEC] Push singularity_magisk.sh (33 KB)
+12-16 14:52:22.968  6910  6949 D RootbeerAdb: push: /data/local/tmp/singularity_magisk.sh (34172 bytes) via /data/local/tmp/singularity_magisk.sh.part
+12-16 14:52:22.972  6910  6949 D RootbeerAdb: push: sent 34172 bytes
+12-16 14:52:22.993  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/singularity_magisk.sh.part' 2>/dev/null || wc -c < '/data/local/tmp/singularity_magisk.sh.part'
+12-16 14:52:23.016  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/singularity_magisk.sh.part' '/data/local/tmp/singularity_magisk.sh' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.040  6910  6949 D RootbeerAdb: push: /data/local/tmp/singularity_magisk.sh ok (34172 bytes)
+12-16 14:52:23.040  6910  6949 I RootbeerRoot: [EXEC] Push singularity-Magisk.apk (5.8 MB)
+12-16 14:52:23.040  6910  6949 D RootbeerAdb: push: /data/local/tmp/singularity-Magisk.apk (6054294 bytes) via /data/local/tmp/singularity-Magisk.apk.part
+12-16 14:52:23.100  6910  6949 D RootbeerAdb: push: sent 6054294 bytes
+12-16 14:52:23.121  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/singularity-Magisk.apk.part' 2>/dev/null || wc -c < '/data/local/tmp/singularity-Magisk.apk.part'
+12-16 14:52:23.144  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/singularity-Magisk.apk.part' '/data/local/tmp/singularity-Magisk.apk' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.168  6910  6949 D RootbeerAdb: push: /data/local/tmp/singularity-Magisk.apk ok (6054294 bytes)
+12-16 14:52:23.169  6910  6949 I RootbeerRoot: [EXEC] Push asuid (2.1 MB)
+12-16 14:52:23.169  6910  6949 D RootbeerAdb: push: /data/local/tmp/asuid (2219768 bytes) via /data/local/tmp/asuid.part
+12-16 14:52:23.202  6910  6949 D RootbeerAdb: push: sent 2219768 bytes
+12-16 14:52:23.223  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/asuid.part' 2>/dev/null || wc -c < '/data/local/tmp/asuid.part'
+12-16 14:52:23.237  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/asuid.part' '/data/local/tmp/asuid' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.261  6910  6949 D RootbeerAdb: push: /data/local/tmp/asuid ok (2219768 bytes)
+12-16 14:52:23.261  6910  6949 I RootbeerRoot: [EXEC] Push fixdir (2.1 MB)
+12-16 14:52:23.261  6910  6949 D RootbeerAdb: push: /data/local/tmp/fixdir (2227296 bytes) via /data/local/tmp/fixdir.part
+12-16 14:52:23.292  6910  6949 D RootbeerAdb: push: sent 2227296 bytes
+12-16 14:52:23.302  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/fixdir.part' 2>/dev/null || wc -c < '/data/local/tmp/fixdir.part'
+12-16 14:52:23.326  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/fixdir.part' '/data/local/tmp/fixdir' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.349  6910  6949 D RootbeerAdb: push: /data/local/tmp/fixdir ok (2227296 bytes)
+12-16 14:52:23.349  6910  6949 I RootbeerRoot: [EXEC] Push submount (2.1 MB)
+12-16 14:52:23.349  6910  6949 D RootbeerAdb: push: /data/local/tmp/submount (2240008 bytes) via /data/local/tmp/submount.part
+12-16 14:52:23.382  6910  6949 D RootbeerAdb: push: sent 2240008 bytes
+12-16 14:52:23.393  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/submount.part' 2>/dev/null || wc -c < '/data/local/tmp/submount.part'
+12-16 14:52:23.417  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/submount.part' '/data/local/tmp/submount' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.440  6910  6949 D RootbeerAdb: push: /data/local/tmp/submount ok (2240008 bytes)
+12-16 14:52:23.440  6910  6949 I RootbeerRoot: [EXEC] Push rb_daemon (2.1 MB)
+12-16 14:52:23.440  6910  6949 D RootbeerAdb: push: /data/local/tmp/rb_daemon (2237232 bytes) via /data/local/tmp/rb_daemon.part
+12-16 14:52:23.466  6910  6949 D RootbeerAdb: push: sent 2237232 bytes
+12-16 14:52:23.477  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/rb_daemon.part' 2>/dev/null || wc -c < '/data/local/tmp/rb_daemon.part'
+12-16 14:52:23.490  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/rb_daemon.part' '/data/local/tmp/rb_daemon' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.514  6910  6949 D RootbeerAdb: push: /data/local/tmp/rb_daemon ok (2237232 bytes)
+12-16 14:52:23.514  6910  6949 I RootbeerRoot: [EXEC] Push rb_su (2.1 MB)
+12-16 14:52:23.515  6910  6949 D RootbeerAdb: push: /data/local/tmp/rb_su (2222056 bytes) via /data/local/tmp/rb_su.part
+12-16 14:52:23.544  6910  6949 D RootbeerAdb: push: sent 2222056 bytes
+12-16 14:52:23.554  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/rb_su.part' 2>/dev/null || wc -c < '/data/local/tmp/rb_su.part'
+12-16 14:52:23.568  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/rb_su.part' '/data/local/tmp/rb_su' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.592  6910  6951 D RootbeerAdb: push: /data/local/tmp/rb_su ok (2222056 bytes)
+12-16 14:52:23.592  6910  6951 I RootbeerRoot: [EXEC] Push guard.sh (14 KB)
+12-16 14:52:23.593  6910  6951 D RootbeerAdb: push: /data/local/tmp/guard.sh (14518 bytes) via /data/local/tmp/guard.sh.part
+12-16 14:52:23.595  6910  6951 D RootbeerAdb: push: sent 14518 bytes
+12-16 14:52:23.616  6910  6951 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/guard.sh.part' 2>/dev/null || wc -c < '/data/local/tmp/guard.sh.part'
+12-16 14:52:23.639  6910  6951 D RootbeerAdb: shell: mv -f '/data/local/tmp/guard.sh.part' '/data/local/tmp/guard.sh' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.663  6910  6949 D RootbeerAdb: push: /data/local/tmp/guard.sh ok (14518 bytes)
+12-16 14:52:23.663  6910  6949 I RootbeerRoot: [EXEC] Push librootbeer_su.so (7 KB)
+12-16 14:52:23.664  6910  6949 D RootbeerAdb: push: /data/local/tmp/librootbeer_su.so (7176 bytes) via /data/local/tmp/librootbeer_su.so.part
+12-16 14:52:23.666  6910  6949 D RootbeerAdb: push: sent 7176 bytes
+12-16 14:52:23.687  6910  6949 D RootbeerAdb: shell: stat -c %s '/data/local/tmp/librootbeer_su.so.part' 2>/dev/null || wc -c < '/data/local/tmp/librootbeer_su.so.part'
+12-16 14:52:23.701  6910  6949 D RootbeerAdb: shell: mv -f '/data/local/tmp/librootbeer_su.so.part' '/data/local/tmp/librootbeer_su.so' 2>&1; echo __rb_mv__=$?
+12-16 14:52:23.725  6910  6949 D RootbeerAdb: push: /data/local/tmp/librootbeer_su.so ok (7176 bytes)
+12-16 14:52:23.725  6910  6949 D RootbeerAdb: shell: chmod 755 /data/local/tmp/uar_exp_er /data/local/tmp/uar_exp_retry /data/local/tmp/bingsu_hold_fast /data/local/tmp/bingsu_gate.sh /data/local/tmp/bingsu_chain.sh /data/local/tmp/filterprobe2 /data/local/tmp/bingsu_payload.sh /data/local/tmp/session.sh /data/local/tmp/singularity_magisk.sh /data/local/tmp/asuid /data/local/tmp/fixdir /data/local/tmp/submount /data/local/tmp/rb_daemon /data/local/tmp/rb_su /data/local/tmp/guard.sh; chmod 644 /data/local/tmp/librootbeer_su.so /data/local/tmp/singularity-Magisk.apk; : > /data/local/tmp/session.log; chmod 0666 /data/local/tmp/session.log; : > /data/local/tmp/rootbeer_result; chmod 0666 /data/local/tmp/rootbeer_result; : > /data/local/tmp/rootbeer_payload_result; chmod 0666 /data/local/tmp/rootbeer_payload_result; : > /data/local/tmp/rootbeer_daemon.log; chmod 0666 /data/local/tmp/rootbeer_daemon.log
+12-16 14:52:23.780  6910  6949 D RootbeerAdb: shell: cd /data/local/tmp; ./filterprobe2 >/data/local/tmp/bingsu_kaslr.log 2>&1; echo fp_rc=$?
+12-16 14:52:23.815  6910  6949 D RootbeerAdb: shell: logcat -b kernel -d 2>/dev/null | grep x28
+12-16 14:52:23.839  6910  6949 I RootbeerRoot: [OK] x28=0xffffffeb564e1d38 ┬╖ slide=0x2b4c600000 ┬╖ 3 leak line(s)
+12-16 14:52:23.841  6910  6949 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:52:23.864  6910  6949 I RootbeerRoot: [INFO] Display off for the race; it will wake automatically
+12-16 14:52:23.865  6910  6949 D RootbeerAdb: shell: input keyevent 223 2>/dev/null
+12-16 14:52:24.914  6910  6949 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:52:24.939  6910  6949 D RootbeerAdb: shell: getenforce 2>/dev/null
+12-16 14:52:24.953  6910  6949 D RootbeerAdb: shell: cat /proc/meminfo 2>/dev/null
+12-16 14:52:24.968  6910  6949 D RootbeerAdb: shell: cd /data/local/tmp; rm -f /data/local/tmp/g_selinux.status /data/local/tmp/g_selinux.log; BINGSU_EXP=/data/local/tmp/uar_exp_er BINGSU_EARLY_RETRY=300 ./bingsu_gate.sh 0xffffffeb56f531d8 1 0xffffffeb55a400c0 1 selinux 250 /data/local/tmp/g_selinux.status /data/local/tmp/g_selinux.log 250000 20000 4096 620 150 0 80 0 0 >/dev/null 2>&1
+12-16 14:52:26.968  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:28.982  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:31.006  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:33.030  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:35.053  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:37.068  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:39.081  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:41.094  6910  6949 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:52:41.107  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:43.130  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:45.155  6910  6950 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:52:45.178  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:47.202  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:49.214  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:51.238  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:53.262  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:55.275  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:57.299  6910  6950 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:52:57.313  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:52:59.336  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:01.360  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:03.375  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:05.398  6910  6950 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:53:05.422  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:07.445  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:09.469  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:11.483  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:13.507  6910  6958 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:53:13.520  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:15.532  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:17.545  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:19.559  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:21.582  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:23.606  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:25.619  6910  6951 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:53:25.642  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:27.665  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:29.678  6910  6958 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:53:29.692  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:31.704  6910  6949 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:33.718  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:35.742  6910  6958 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:37.765  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:39.790  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:41.802  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:43.816  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:45.841  6910  6951 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:53:45.864  6910  6951 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:53:45.887  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:47.910  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:49.934  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:51.948  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:53.961  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:55.976  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:53:58.000  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:00.024  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:02.047  6910  6950 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:54:02.060  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:04.084  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:06.098  6910  6951 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:54:06.120  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:08.133  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:10.147  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:12.160  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:14.173  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:16.197  6910  6951 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:18.221  6910  6950 D RootbeerAdb: shell: cat /proc/sys/kernel/random/boot_id 2>/dev/null
+12-16 14:54:18.243  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:20.267  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:22.291  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:24.317  6910  6950 D RootbeerAdb: shell: cat /data/local/tmp/g_selinux.status 2>/dev/null
+12-16 14:54:24.343  6910  6950 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:54:24.366  6910  6950 D RootbeerAdb: shell: input keyevent 224 2>/dev/null
+12-16 14:54:25.391  6910  6950 D RootbeerAdb: shell: dumpsys power 2>/dev/null | grep -m1 mWakefulness=
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: root flow failed
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: com.jamman.horizonx.root.RootSession$RootFailure: SELinux did not become Permissive: GATE_DONE unverified attempt=125. Reboot before retrying.
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at com.jamman.horizonx.root.BingsuRunner$makePermissive$2.invokeSuspend(BingsuRunner.kt:271)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:100)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+12-16 14:54:25.417  6910  6950 E RootbeerRoot: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+12-16 14:54:25.418  6910  6950 I RootbeerRoot: [ERR] SELinux did not become Permissive: GATE_DONE unverified attempt=125. Reboot before retrying.

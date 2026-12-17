@@ -1,0 +1,16 @@
+﻿captured=2026-12-16T15:53:34.9025590-08:00
+boot=a3d5849e-f6db-4b13-a5e8-e62523ac266a
+uptime=3502.12 14230.85
+su=uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+getenforce=Permissive
+wake=mWakefulness=Awake
+magiskd=20280
+app=versionCode=7 minSdk=30 targetSdk=34     versionName=1.1.1
+manager=versionCode=30700 minSdk=23 targetSdk=36     versionName=1db2ceaf
+top=topResumedActivity=ActivityRecord{dee290a u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t14902}
+adb.exe : Failed to write while dumping service activity: Broken pipe
+At line:1 char:1518
++ ... im(); $top=(& $adb -s $ep shell 'dumpsys activity activities | grep - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to write...ty: Broken pipe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError

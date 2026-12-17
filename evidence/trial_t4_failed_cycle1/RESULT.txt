@@ -1,0 +1,21 @@
+﻿trial=t4
+boot=9a732c91-def1-40a9-b2d9-7ca9e3ae3a96
+cycle=1
+crashes_before_success=0
+tap_to_su_id_seconds=126.21
+rooted=False
+failure=gate_unverified_attempt_125
+gate=GATE_DONE unverified attempt=125
+euid=
+securebits=
+cap_bset=
+chain=
+su_after=
+getenforce=Enforcing
+magiskd=
+wake=mWakefulness=Awake
+app_version=versionCode=7 versionName=1.1.1
+manager_version=versionCode=30700
+tap_xy=250,379
+endpoint=192.168.4.76:5555
+host_log=trial_t4.txt / host_log.txt

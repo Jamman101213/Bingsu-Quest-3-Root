@@ -71,6 +71,18 @@ The HorizonX 1.1.1 automatic manager repair on boot `164d2ebe` is under
 `versionCode` 7 replaced it with the bundled full manager (`versionCode`
 30700) while `su -c id` stayed `uid=0` and SELinux stayed Enforcing.
 
+The 2026-12-16 fresh-boot trial `t6` on boot `fb95d2aa` reached `uid=0` in
+543.48 s (gate attempt 133, euid/securebits/cap_bset attempts 1/8/2, manager
+30700, SELinux Permissive), but the device went offline twice during the run
+(host 356.7→472.8 s and 487.8→696.1 s) because the CPU suspended with the
+display asleep. PowerManagerService's `no_cached_wake_locks` rule disabled the
+app's partial wake lock once the sleeping activity became TOP_SLEEPING (12),
+releasing the suspend blocker; VRPM's 120 s SLEEP timer then entered `s2idle`.
+HorizonX 1.1.1 now runs the race under `RaceGuardService`, a `specialUse`
+foreground service that keeps the UID at FOREGROUND_SERVICE (4). The APK and
+72 unit tests are built; the display-asleep wake-lock check and fresh-boot
+timing rerun are pending because the headset went offline on 2026-12-16.
+
 The race stage is adapted from Hyunwoo Kim's public Use-After-Rebirth proof of
 concept (see `uar_exp.c` header). The Quest 3 work here is the plumbing needed
 to turn the race into a controlled 32-bit kernel decrement, then into UID 0.
@@ -126,6 +138,27 @@ earlier eight-field chain remains documented below.
   `su -c id` = `uid=0` at 67 s. The same app chain awake on `643eb9f1`
   needed 52/45/51 (about five minutes), so sleeping the panel through the
   cred races is the main speed win.
+
+### Fresh-boot timing trials (2026-12-16)
+
+Target: average tap→`su -c id` of ~60 s or better across repeated fresh boots,
+with a gate-triggered panic/reboot counted as a failed attempt and retried on a
+new boot, and non-crash failures recorded as failed trials.
+
+- **t4** (boot `9a732c91`, `evidence/trial_t4_failed_cycle1/`): failed;
+  `GATE_DONE unverified attempt=125` after 126.21 s, SELinux Enforcing.
+- **t5** (boot `a3d5849e`, `evidence/boot_a3d5849e_trial_t5/`): slow success;
+  gate attempt 119 at 123.69 s, `CHAIN_ALL_OK` at 342.91 s, `magiskd` at
+  344.10 s, session done at 463.48 s, display awake at 466.54 s; host
+  cancelled before its own `su` verification.
+- **t6** (boot `fb95d2aa`, `evidence/boot_fb95d2aa_trial_t6/`): success in
+  543.48 s; gate attempt 133, euid/securebits/cap_bset 1/8/2; device offline
+  twice during the run (356.7→472.8 s and 487.8→696.1 s) from the display-asleep
+  suspend; final `uid=0`, SELinux Permissive, `mWakefulness=Awake`.
+- **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
+  67 s, gate attempt 20, chain done at 59 s.
+- The average target is **not yet met**; the suspend fix above must be verified
+  on-device and clean fresh-boot trials repeated.
 
 ---
 
