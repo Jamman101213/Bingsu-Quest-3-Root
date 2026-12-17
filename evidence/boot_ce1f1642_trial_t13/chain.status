@@ -1,0 +1,8 @@
+CHAIN_START boot=ce1f1642-7383-45a4-a3e1-3f171313730f holder=27531
+CHAIN_STEP euid start
+euid rc=0 GATE_DONE ok attempt=4
+CHAIN_STEP sec start
+sec rc=0 GATE_DONE ok attempt=53
+CHAIN_STEP cap start
+cap rc=0 GATE_DONE ok attempt=3
+CHAIN_ALL_OK
