@@ -189,13 +189,24 @@ new boot, and non-crash failures recorded as failed trials.
   `GATE_DONE unverified attempt=1` after `SURVIVED`: the race exited cleanly
   but the holder's CapBnd stayed `0xc0`. Recorded as a failed trial (no retry
   for non-crash failures); SELinux remained Permissive, not rooted.
+- **t11** (boots `102d0524` / `29b5524a`, `evidence/trial_t11_uifail_cycle2/`):
+  cycle 1 gate won at attempt 75 (`T=149.47`, display Asleep `wlsum=0x1
+  suspend=0`), euid 2, securebits 1, then the headset panicked/rebooted
+  during the cap_bset attempt (counted as a failed attempt and auto-retried on
+  a new boot). Cycle 2 could not launch HorizonX: HorizonOS had a reprojected
+  `UnOfficialAppDialogActivity` ("Restore App" for Animal Company) showing, so
+  `SystemUXController` blocked and cached the launch and the harness reported
+  `UI_NOT_READY`. Recorded as a failed trial (non-crash failure). The dialog
+  was later cleared by restarting `com.oculus.vrshell`.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
 - The FGS suspend fix is verified on-device (t7, t8, t9), but the ~60 s average
   target is **not yet met**: each gate attempt costs ~1 s, and the three
   successful FGS-verified trials needed 131, 69 and 72 SELinux attempts
   (163.19, 153.31 and 136.90 s; average 151.13 s); t10 failed non-crash at the
-  cap_bset step. Further fresh-boot trials are pending.
+  cap_bset step and t11 crashed at cap_bset after gate 75, then its retry boot
+  was blocked by a reprojected HorizonOS "Restore App" dialog for Animal
+  Company (`UI_NOT_READY`). Further fresh-boot trials are pending.
 
 ---
 

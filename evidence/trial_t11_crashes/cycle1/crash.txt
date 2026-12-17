@@ -1,0 +1,2 @@
+﻿trial=t11 cycle=1 boot_before=29b5524a-7a71-4ecb-9b6f-bf2b9354c6fc crash_boot=29b5524a-7a71-4ecb-9b6f-bf2b9354c6fc elapsed_s=148.05
+last_watch=T=159.36 enf=Permissive wake=[  mWakefulness=Asleep] wakelock=1 wlsum=0x1 suspend=0 suspfail=0 gate=[GATE_DONE ok attempt=75] euid=[GATE_DONE ok attempt=2] sec=[GATE_DONE ok attempt=1] cap=[GATE_PROGRESS attempt=1 miss] chain=[CHAIN_STEP cap start] cred=[BINGSU_CRED=0xffffff8865c2c480 site=0xffffffdc6a00b370 pid=27627] rootok=[] payload=[] sess=[] m=[] ps=[gp=0 cp=0 xp=1 hp=1]

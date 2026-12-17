@@ -1,0 +1,21 @@
+trial=t11
+boot_cycle1=102d0524-7905-45fa-914d-9591d8028f5d
+boot_cycle2=29b5524a-7a71-4ecb-9b6f-bf2b9354c6fc
+cycle=1 (crash) + cycle=2 (UI blocked)
+crashes_before_success=1
+rooted=False
+failure=cycle1_gate_triggered_panic_reboot_then_cycle2_reprojected_os_dialog_blocked_launch
+cycle1_elapsed_s=148.05
+cycle1_gate=GATE_DONE ok attempt=75
+cycle1_euid=GATE_DONE ok attempt=2
+cycle1_securebits=GATE_DONE ok attempt=1
+cycle1_cap=GATE_PROGRESS attempt=1 miss (crash/reboot before verification)
+cycle1_chain=CHAIN_STEP cap start
+cycle1_note=gate won at T=149.47 display Asleep wlsum=0x1 suspend=0; crash/reboot while cap_bset attempt was running; counted as failed attempt and auto-retried on new boot
+cycle2_note=HorizonOS reprojected OS dialog UnOfficialAppDialogActivity (Restore App for woosterGames.animalCompany) was showing; SystemUXController logged "Launch is blocked because: a Reprojected OS dialog is currently showing. Caching launch"; UI_NOT_READY after 12 tries; recorded as failed trial (non-crash failure)
+su_after=
+getenforce=
+magiskd=
+endpoint=192.168.4.76:5555
+host_log=trial_t11.txt / host_log.txt
+ui_pre=ui_pre.xml
