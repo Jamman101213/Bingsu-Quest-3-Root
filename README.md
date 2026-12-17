@@ -198,6 +198,16 @@ new boot, and non-crash failures recorded as failed trials.
   `SystemUXController` blocked and cached the launch and the harness reported
   `UI_NOT_READY`. Recorded as a failed trial (non-crash failure). The dialog
   was later cleared by restarting `com.oculus.vrshell`.
+- **t12** (boot `318c0506`, `evidence/trial_t12_device_offline/`): failed,
+  device lost. Gate won at attempt 69 (`T=152.90`, display Asleep `wlsum=0x1
+  suspend=0`), euid 3, securebits 1, cap_bset 1, `CHAIN_ALL_OK`,
+  `BINGSU_ROOT_OK`, magiskd 24279. The headset then dropped off Wi-Fi/ADB
+  during the payload phase (last watcher sample `T=154.68`, no
+  `BINGSU_PAYLOAD_DONE`/`SESSION_DONE` seen), never answered ping/ADB again,
+  and disappeared from ARP. Host `su` was never verified, so it is recorded
+  as a failed trial. The harness now auto-clears the reprojected
+  `UnOfficialAppDialogActivity` by restarting `com.oculus.vrshell` before
+  launch.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
 - The FGS suspend fix is verified on-device (t7, t8, t9), but the ~60 s average
@@ -206,7 +216,10 @@ new boot, and non-crash failures recorded as failed trials.
   (163.19, 153.31 and 136.90 s; average 151.13 s); t10 failed non-crash at the
   cap_bset step and t11 crashed at cap_bset after gate 75, then its retry boot
   was blocked by a reprojected HorizonOS "Restore App" dialog for Animal
-  Company (`UI_NOT_READY`). Further fresh-boot trials are pending.
+  Company (`UI_NOT_READY`). t12 on boot `318c0506` won the gate at attempt 69
+  and reached `BINGSU_ROOT_OK`/magiskd but the headset dropped off Wi-Fi/ADB
+  during payload and never returned (recorded as a failed trial). Further
+  fresh-boot trials are pending.
 
 ---
 
