@@ -1,0 +1,6 @@
+﻿power=mWakefulness=Awake
+  mWakeLockSummary=0x1
+  mWakeLockSummary=0x1
+suspend=0
+0
+last=T=153.76 enf=Permissive wake=[  mWakefulness=Awake] wakelock=1 wlsum=0x1 suspend=0 suspfail=0 gate=[GATE_DONE ok attempt=66] euid=[GATE_DONE ok attempt=2] sec=[GATE_DONE ok attempt=1] cap=[GATE_DONE unverified attempt=1] chain=[cap rc=6 GATE_DONE unverified attempt=1] cred=[BINGSU_CRED=0xffffff8863b22780 site=0xffffffe0f6a0b370 pid=24507] rootok=[] payload=[] sess=[] m=[] ps=[gp=0 cp=0 xp=1 hp=1]

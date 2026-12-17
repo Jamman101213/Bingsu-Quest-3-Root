@@ -183,12 +183,19 @@ new boot, and non-crash failures recorded as failed trials.
   restarted, and the remaining artifacts/metadata were pulled afterward.
   Final `uid=0`, SELinux Permissive, `mWakefulness=Awake`, app 1.1.1 (v7),
   manager 30700.
+- **t10** (boot `344ec96a`, `evidence/trial_t10_failed_cycle1/`): failed,
+  non-crash. Gate won at attempt 66 (`T=143.25`, display Asleep with
+  `wlsum=0x1 suspend=0`), euid 2, securebits 1, then cap_bset reported
+  `GATE_DONE unverified attempt=1` after `SURVIVED`: the race exited cleanly
+  but the holder's CapBnd stayed `0xc0`. Recorded as a failed trial (no retry
+  for non-crash failures); SELinux remained Permissive, not rooted.
 - **Fast reference** (boot `46ffe8d1`, `evidence/boot_46ffe8d1_app_fast_root/`):
   67 s, gate attempt 20, chain done at 59 s.
 - The FGS suspend fix is verified on-device (t7, t8, t9), but the ~60 s average
   target is **not yet met**: each gate attempt costs ~1 s, and the three
-  FGS-verified trials needed 131, 69 and 72 SELinux attempts (163.19, 153.31
-  and 136.90 s; average 151.13 s). Further fresh-boot trials are pending.
+  successful FGS-verified trials needed 131, 69 and 72 SELinux attempts
+  (163.19, 153.31 and 136.90 s; average 151.13 s); t10 failed non-crash at the
+  cap_bset step. Further fresh-boot trials are pending.
 
 ---
 
