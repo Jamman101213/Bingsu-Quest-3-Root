@@ -8,7 +8,8 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 $A = 'C:\Android\adb.exe'
-$dev = 'REDACTED'
+$dev = $env:ANDROID_SERIAL
+if (-not $dev) { throw 'Set ANDROID_SERIAL to the Quest 3 serial' }
 $loop = Join-Path $PSScriptRoot 'loop_run1.ps1'
 $destructor = $Destructor
 $marker = '/data/local/tmp/bingsu_go'

@@ -25,7 +25,8 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 $A = 'C:\Android\adb.exe'
-$dev = 'REDACTED'
+$dev = $env:ANDROID_SERIAL
+if (-not $dev) { throw 'Set ANDROID_SERIAL to the Quest 3 serial' }
 
 # 34-position argument vector (see uar_exp.c main()).
 $argv = @(

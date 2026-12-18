@@ -8,7 +8,8 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 $A = 'C:\Android\adb.exe'
-$dev = 'REDACTED'
+$dev = $env:ANDROID_SERIAL
+if (-not $dev) { throw 'Set ANDROID_SERIAL to the Quest 3 serial' }
 
 function Get-Ids {
   $raw = (& $A -s $dev shell "cat /proc/$HolderPid/status" 2>&1 | Out-String)
