@@ -1,6 +1,6 @@
 # Bingsu — Quest 3 root via CVE-2026-143204
 
-**Status: working. Real UID/GID 0 — all eight cred IDs zero — and full capabilities after exec, verified on-device on 2026-12-13. Lantern's runtime Magisk payload then brought up `magiskd` with working `su`.**
+**Status: patched on **53145330044500520**. Real UID/GID 0 — all eight cred IDs zero — and full capabilities after exec, verified on-device on 2026-12-13. Lantern's runtime Magisk payload then brought up `magiskd` with working `su`.**
 
 | | |
 |---|---|
